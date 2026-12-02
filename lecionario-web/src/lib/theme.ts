@@ -1,22 +1,26 @@
+import seasonPalette from '@/data/season-palette.json';
 import type { LiturgicalSeason, SeasonTheme } from '@/types';
 
 /** Cor de marca (corpo da logo) usada no theme-color do browser por estação. */
 /** Cor de marca (corpo da logo/tema) por estação — alinhada aos tokens
  * do Design Narniano (ver `Identidade Visual - Guia Técnico` no vault).
+ * A fonte é `src/data/season-palette.json`, a mesma que o
+ * `scripts/generate-logos.py` lê para recolorir a logo. Antes os valores
+ * viviam duplicados aqui e no JSON (e no fallback do Python).
  * Corrigido 2026-08-15: Advento passa a azul (Sarum, tradição BCP 1979),
  * não mais roxo+rosa — segue a convenção litúrgica real, não preferência
- * pessoal. */
+ * pessoal.
+ * Verde escurecido (2026-08-21): o sálvia claro #7A9178 dava 2.58:1 com o
+ * texto creme do header/footer — WCAG AA reprovado. #4F6350 (mesmo hue)
+ * dá 4.91:1. Mesma correção no mobile (lib/theme.ts). */
 export const seasonBrandColors: Record<LiturgicalSeason, string> = {
-  advent: '#4A6FA5',
-  christmas: '#B49A60',
-  // Verde escurecido (2026-08-21): o sálvia claro #7A9178 dava 2.58:1 com o
-  // texto creme do header/footer — WCAG AA reprovado. #4F6350 (mesmo hue)
-  // dá 4.91:1. Mesma correção no mobile (lib/theme.ts).
-  epiphany: '#4F6350',
-  lent: '#4B2E39',
-  easter: '#B49A60',
-  pentecost: '#B7332B',
-  ordinary: '#4F6350',
+  advent: seasonPalette.advent.primary,
+  christmas: seasonPalette.christmas.primary,
+  epiphany: seasonPalette.epiphany.primary,
+  lent: seasonPalette.lent.primary,
+  easter: seasonPalette.easter.primary,
+  pentecost: seasonPalette.pentecost.primary,
+  ordinary: seasonPalette.ordinary.primary,
 };
 
 export const seasonThemes: Record<LiturgicalSeason, SeasonTheme> = {

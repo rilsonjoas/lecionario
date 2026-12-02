@@ -784,7 +784,8 @@
           },
           {
             "type": "first_reading",
-            "ref": "Obadias 15-21"
+            "ref": "Obadias 15-21",
+            "text": "Porquanto o dia do Senhor está perto, sobre todas as nações, como tu fizeste, assim se fará contigo; o teu feito tornará sobre a tua cabeça. Pois como vós bebestes no meu santo monte, assim beberão de contínuo todas as nações; sim, beberão e sorverão, e serão como se nunca tivessem sido. Mas no monte de Sião haverá livramento, e ele será santo; e os da casa de Jacó possuirão as suas herdades. E a casa de Jacó será um fogo, e a casa de José uma chama, e a casa de Esaú restolho; aqueles se acenderão contra estes, e os consumirão; e ninguém mais restará da casa de Esaú; porque o Senhor o disse. Ora, os do Negebe possuirão o monte de Esaú, e os da planície, os filisteus; possuirão também os campos de Efraim, e os campos de Samária; e Benjamim possuirá a Gileade. Os cativos deste exército dos filhos de Israel possuirão os cananeus até Zarefate; e os cativos de Jerusalém, que estão em Sefarade, possuirão as cidades do Negebe. Subirão salvadores ao monte de Sião para julgarem o monte de Esaú; e o reino será do Senhor."
           },
           {
             "type": "gospel",
@@ -2612,7 +2613,8 @@
           },
           {
             "type": "second_reading",
-            "ref": "Judas 17-25"
+            "ref": "Judas 17-25",
+            "text": "Mas vós, amados, lembrai-vos das palavras que foram preditas pelos apóstolos de nosso Senhor Jesus Cristo; os quais vos diziam: Nos últimos tempos haverá escarnecedores, andando segundo as suas ímpias concupiscências. Estes são os que causam divisões; são sensuais, e não têm o Espírito. Mas vós, amados, edificando-vos sobre a vossa santíssima fé, orando no Espírito Santo, conservai-vos no amor de Deus, esperando a misericórdia de nosso Senhor Jesus Cristo para a vida eterna. E apiedai-vos de alguns que estão na dúvida, e salvai-os, arrebatando-os do fogo; e de outros tende misericórdia com temor, abominação até a túnica manchada pela carne. Ora, àquele que é poderoso para vos guardar de tropeçar, e apresentar-vos ante a sua glória imaculados e jubilosos, ao único Deus, nosso Salvador, por Jesus Cristo nosso Senhor, glória, majestade, domínio e poder, antes de todos os séculos, e agora, e para todo o sempre. Amém."
           }
         ]
       },
@@ -2683,7 +2685,8 @@
           },
           {
             "type": "second_reading",
-            "ref": "3 João 9-12"
+            "ref": "3 João 9-12",
+            "text": "Escrevi alguma coisa à igreja; mas Diótrefes, que gosta de ter entre eles a primazia, não nos recebe. Pelo que, se eu aí for, trarei à memoria as obras que ele faz, proferindo contra nós palavras maliciosas; e, não contente com isto, ele não somente deixa de receber os irmãos, mas aos que os querem receber ele proíbe de o fazerem e ainda os exclui da igreja. Amado, não imites o mal, mas o bem. Quem faz o bem é de Deus; mas quem faz o mal não tem visto a Deus. De Demétrio, porém, todos, e até a própria verdade, dão testemunho; e nós também damos testemunho; e sabes que o nosso testemunho é verdadeiro."
           }
         ]
       },

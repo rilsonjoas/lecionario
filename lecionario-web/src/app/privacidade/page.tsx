@@ -62,12 +62,13 @@ export default function PrivacidadePage() {
                 Relatórios de erro (Sentry)
               </h2>
               <p>
-                Usamos o Sentry para diagnosticar travamentos e falhas. Quando um erro acontece,
-                podem ser coletados dados técnicos como modelo do aparelho, versão do sistema, tipo
-                de conexão e registro técnico do erro — podendo incluir endereço IP e
-                identificadores de dispositivo, conforme o padrão da ferramenta. Esses relatórios
-                servem exclusivamente para corrigir problemas de estabilidade. Como não existe
-                cadastro, nenhum relatório é vinculado à sua identidade.
+                Usamos o Sentry para diagnosticar travamentos e falhas. Quando um erro acontece, são
+                coletados apenas dados técnicos do erro: mensagem, rastreamento de pilha, modelo do
+                aparelho, versão do sistema, tipo de conexão e data/hora. Antes do envio, um filtro
+                remove endereço IP, cookies, corpo de requisição, cabeçalhos de autenticação,
+                e-mails e identificadores de usuário. Esses relatórios servem exclusivamente para
+                corrigir problemas de estabilidade. Como não existe cadastro, nenhum relatório é
+                vinculado à sua identidade.
               </p>
             </section>
 

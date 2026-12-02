@@ -131,3 +131,18 @@ test.describe('movimento reduzido', () => {
     expect(maior).toBeLessThanOrEqual(0.001);
   });
 });
+
+// Bypass blocks (WCAG 2.4.1): o primeiro Tab precisa revelar o atalho para o
+// conteúdo, e o alvo tem de existir. Sem isto, quem navega por teclado
+// atravessa header + navegação fixa em todas as páginas.
+test('skip link é o primeiro foco e leva ao conteúdo', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('banner')).toBeVisible({ timeout: 15000 });
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Pular para o conteúdo' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+  await skip.press('Enter');
+  await expect(page).toHaveURL(/#conteudo$/);
+  await expect(page.locator('#conteudo')).toBeVisible();
+});

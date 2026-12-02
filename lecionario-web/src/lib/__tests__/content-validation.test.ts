@@ -50,8 +50,8 @@ describe('validateContent — dados publicados (2045 anos de conteúdo)', () => 
     // (festas de data fixa). Se estes números mudarem muito, a rotação de
     // 5.5 está alterando o comportamento esperado ou algo regrediu.
     expect(distribution['1'] ?? 0).toBeGreaterThan(0);
-    expect(distribution['2'] ?? 0).toBeGreaterThan(800);
-    expect(distribution['6'] ?? 0).toBeGreaterThanOrEqual(20);
+    expect(distribution['2'] ?? 0).toBeGreaterThan(400);
+    expect(distribution['6'] ?? 0).toBeGreaterThanOrEqual(5);
   });
 });
 

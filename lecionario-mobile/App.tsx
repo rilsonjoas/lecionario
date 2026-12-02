@@ -26,6 +26,7 @@ import {
   renewNotificationsWindow,
   syncNotificationsOnLaunch,
 } from '@/lib/notifications';
+import { scrubSentryEvent } from '@/lib/sentry-privacy';
 import HomeScreen from '@/screens/HomeScreen';
 import CalendarScreen from '@/screens/CalendarScreen';
 import SearchScreen from '@/screens/SearchScreen';
@@ -35,6 +36,8 @@ import type { RootTabParamList } from '@/types';
 
 Sentry.init({
   dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+  sendDefaultPii: false,
+  beforeSend: scrubSentryEvent,
   tracesSampleRate: __DEV__ ? 1.0 : 0.1,
   debug: __DEV__,
   environment: __DEV__ ? 'development' : 'production',

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { fetchDailyArtwork } from '../artwork-fetcher';
+import { fetchDailyArtwork, limparCacheDeArtworks } from '../artwork-fetcher';
 
 const mockArtwork = {
   id: 'abc123',
@@ -15,6 +15,7 @@ const mockArtwork = {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  limparCacheDeArtworks();
 });
 
 describe('fetchDailyArtwork', () => {
@@ -55,6 +56,48 @@ describe('fetchDailyArtwork', () => {
       expect.stringContaining(`/artworks/daily?date=${todayISO}`),
       expect.anything(),
     );
+  });
+});
+
+describe('fetchDailyArtwork: último valor bom da mesma data (R2)', () => {
+  it('reaproveita a obra quando a API oscila no mesmo dia', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => mockArtwork })
+      .mockRejectedValueOnce(new Error('oscilou'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const primeira = await fetchDailyArtwork('2026-10-12');
+    const segunda = await fetchDailyArtwork('2026-10-12');
+
+    expect(primeira?.id).toBe('abc123');
+    expect(segunda?.id).toBe('abc123');
+    expect(segunda?.artistOrDirector).toBe('Aimé Morot');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('não cruza datas: falha em outro dia continua null', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => mockArtwork })
+      .mockRejectedValueOnce(new Error('oscilou'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchDailyArtwork('2026-10-12');
+
+    expect(await fetchDailyArtwork('2026-10-13')).toBeNull();
+  });
+
+  it('404 continua sendo acervo vazio, não reusa o cache', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => mockArtwork })
+      .mockResolvedValueOnce({ ok: false, status: 404, json: async () => ({}) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchDailyArtwork('2026-10-12');
+
+    expect(await fetchDailyArtwork('2026-10-12')).toBeNull();
   });
 });
 

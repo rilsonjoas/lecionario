@@ -16,6 +16,25 @@ import { fetchComLimite } from './fetch-com-limite';
 
 const API_BASE = 'https://api-biblianaarte.narniano.com/api/v1';
 
+// R2: mesma ideia do `quote-fetcher` — guarda o último valor bom POR DATA
+// para uma oscilação curta não esconder a obra que a pessoa já tinha visto.
+// A chave é o dia pedido; sem valor para aquela data, o card some inteiro.
+const CACHE_MAX = 16;
+const cacheDeArtworks = new Map<string, Artwork>();
+
+function guardarArtwork(chave: string, artwork: Artwork): void {
+  if (!cacheDeArtworks.has(chave) && cacheDeArtworks.size >= CACHE_MAX) {
+    const maisAntiga = cacheDeArtworks.keys().next().value;
+    if (maisAntiga) cacheDeArtworks.delete(maisAntiga);
+  }
+  cacheDeArtworks.set(chave, artwork);
+}
+
+/** Só para testes: o cache é de módulo e vaza entre casos. */
+export function limparCacheDeArtworks(): void {
+  cacheDeArtworks.clear();
+}
+
 export interface ArtworkReference {
   book: string;
   chapter: number;
@@ -58,14 +77,27 @@ export async function fetchDailyArtwork(
   date?: Date | string,
   signal?: AbortSignal,
 ): Promise<Artwork | null> {
+  const chave = toDateStr(date);
+
   try {
-    const res = await fetchComLimite(`${API_BASE}/artworks/daily?date=${toDateStr(date)}`, {
+    const res = await fetchComLimite(`${API_BASE}/artworks/daily?date=${chave}`, {
       signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      // 404 é resultado válido (acervo vazio); só oscilação (5xx/rede)
+      // reaproveita o último valor bom.
+      if (res.status === 404) return null;
+      return cacheDeArtworks.get(chave) ?? null;
+    }
+
     const artwork: Artwork = await res.json();
-    return { ...artwork, artistOrDirector: normalizeArtist(artwork.artistOrDirector) };
+    const normalizada = {
+      ...artwork,
+      artistOrDirector: normalizeArtist(artwork.artistOrDirector),
+    };
+    guardarArtwork(chave, normalizada);
+    return normalizada;
   } catch {
-    return null;
+    return cacheDeArtworks.get(chave) ?? null;
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { diaParaApi, fetchDailyQuote } from '../quote-fetcher';
+import { diaParaApi, fetchDailyQuote, limparCacheDeCitacoes } from '../quote-fetcher';
 
 const mockQuote = {
   id: '8a4c2a4e-3db7-4b96-a3a7-257f8afcfe83',
@@ -15,6 +15,7 @@ const mockQuote = {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  limparCacheDeCitacoes();
 });
 
 describe('fetchDailyQuote', () => {
@@ -76,6 +77,58 @@ describe('fetchDailyQuote: segue a data escolhida', () => {
     await fetchDailyQuote('2026-10-12');
     await fetchDailyQuote('2026-10-13');
     expect(fetchMock.mock.calls[0]![0]).not.toBe(fetchMock.mock.calls[1]![0]);
+  });
+});
+
+describe('fetchDailyQuote: último valor bom da mesma data (R2)', () => {
+  it('reaproveita a citação quando a API oscila no mesmo dia', async () => {
+    const dia = '2026-10-12';
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ ...mockQuote, date: dia }),
+      })
+      .mockRejectedValueOnce(new Error('oscilou'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const primeira = await fetchDailyQuote(dia);
+    const segunda = await fetchDailyQuote(dia);
+
+    expect(primeira?.quote).toBe(mockQuote.text);
+    expect(segunda?.quote).toBe(mockQuote.text);
+    expect(segunda?.date).toBe(dia);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('não cruza datas: falha em outro dia continua null', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ...mockQuote }) })
+      .mockRejectedValueOnce(new Error('oscilou'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchDailyQuote('2026-10-12');
+
+    expect(await fetchDailyQuote('2026-10-13')).toBeNull();
+  });
+
+  it('404 continua sendo "sem citação para o dia", não reusa o cache', async () => {
+    const dia = '2026-10-12';
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ ...mockQuote, date: dia }),
+      })
+      .mockResolvedValueOnce({ ok: false, status: 404, json: async () => ({}) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchDailyQuote(dia);
+
+    expect(await fetchDailyQuote(dia)).toBeNull();
   });
 });
 

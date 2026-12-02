@@ -127,7 +127,15 @@ const deuterocanonical = new Set([
 
 // Books with a single chapter (normalized names). For these, a colon-less
 // reference like "Obadias 15-21" means verses 15-21 of chapter 1.
-const singleChapterBooks = new Set(['obadias', 'filemom', 'judas', '2joao', '3joao']);
+const singleChapterBooks = new Set([
+  'obadias',
+  'filemom',
+  'judas',
+  '2 joao',
+  '2joao',
+  '3 joao',
+  '3joao',
+]);
 
 // ─── Bible XML Parser ────────────────────────────────────────────────
 
@@ -251,6 +259,23 @@ function parseReference(ref: string): ParsedRef[] {
     const trimmed = part.trim();
     if (!trimmed) continue;
 
+    // Dual-psalm sem dois-pontos: "Salmo 42, 43" e "Salmo 42 and 43"
+    // (o RCL usa as duas formas). Sem isto o segundo capítulo some e a
+    // referência inteira não casa. Só vale para livros de vários
+    // capítulos; em livro de capítulo único, vírgula é lista de versículos.
+    if (!trimmed.includes(':')) {
+      const dual = /^(.+?)\s+(\d+)\s*(?:,|and|e)\s*(\d+)$/i.exec(trimmed);
+      if (dual) {
+        const normalizedDual = normalizeBookName(dual[1]);
+        const bookId = bookMap[normalizedDual];
+        if (bookId && !singleChapterBooks.has(normalizedDual)) {
+          results.push({ bookId, chapter: parseInt(dual[2], 10), verses: [] });
+          results.push({ bookId, chapter: parseInt(dual[3], 10), verses: [] });
+          continue;
+        }
+      }
+    }
+
     // Try to match the pattern: "Book Chapter:Verse-Verse" or "Book Chapter:Verse, Verse-Verse"
     // Also handle "Salmo 122" (whole chapter)
     // Also handle "Lucas 1:68-79" (single book)
@@ -270,14 +295,17 @@ function parseReference(ref: string): ParsedRef[] {
         const normalized = normalizeBookName(rawBook);
         const bookId = bookMap[normalized];
         if (bookId) {
-          // Dual-psalm: "Salmo 42 and 43" (two whole chapters of the same book)
-          const dual = /^(.+?)\s+(\d+)\s+and\s+(\d+)$/i.exec(trimmed);
-          if (!versesPart && dual) {
-            results.push({ bookId, chapter, verses: [] });
-            results.push({ bookId, chapter: parseInt(dual[3], 10), verses: [] });
-            continue;
-          }
-          if (!versesPart) {
+          if (singleChapterBooks.has(normalized)) {
+            // Livro de capítulo único sem dois-pontos ("Obadias 15-21"):
+            // o primeiro número é o versículo, não o capítulo.
+            const start = chapter;
+            const end = versesPart ? parseInt(versesPart, 10) : start;
+            const verses: number[] = [];
+            for (let v = start; v <= end; v++) {
+              if (!verses.includes(v)) verses.push(v);
+            }
+            results.push({ bookId, chapter: 1, verses });
+          } else if (!versesPart) {
             // Whole chapter: "Salmo 122"
             results.push({ bookId, chapter, verses: [] });
           } else {

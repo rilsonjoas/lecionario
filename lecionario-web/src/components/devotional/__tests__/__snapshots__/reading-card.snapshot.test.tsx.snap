@@ -126,10 +126,10 @@ exports[`Snapshot baseline — componentes do ofício do dia (web) > CollectSect
           class="space-y-8"
         >
           <div
-            class="bg-card/30 rounded-none p-8 border-l-4 border-accent/20"
+            class="bg-card/30 rounded-none p-8 border-l-4 border-accent/20 max-w-prose mx-auto text-base md:text-lg lg:text-xl"
           >
             <p
-              class="text-base md:text-lg lg:text-xl leading-relaxed font-scripture text-foreground/90 italic"
+              class="text-base md:text-lg lg:text-xl leading-relaxed md:leading-relaxed lg:leading-relaxed font-scripture text-foreground/90 italic"
             >
               Deus misericordioso, que enviaste os teus mensageiros, os profetas, para pregar o arrependimento.
             </p>
@@ -137,7 +137,7 @@ exports[`Snapshot baseline — componentes do ofício do dia (web) > CollectSect
               class="mt-8 pt-6 border-t border-accent/10"
             >
               <p
-                class="text-right text-[11px] uppercase tracking-[0.3em] font-bold text-accent-texto italic"
+                class="text-right text-[11px] leading-6 uppercase tracking-[0.3em] font-bold text-accent-texto italic"
               >
                 Por Jesus Cristo, nosso Senhor. Amém.
               </p>
@@ -250,7 +250,7 @@ exports[`Snapshot baseline — componentes do ofício do dia (web) > PrayerSecti
           class="max-w-4xl mx-auto"
         >
           <blockquote
-            class="text-base md:text-lg lg:text-xl leading-relaxed font-scripture text-bege-areia italic text-center px-3 md:px-4 lg:px-16 drop-shadow-sm"
+            class="text-base md:text-lg lg:text-xl leading-relaxed md:leading-relaxed lg:leading-relaxed font-scripture text-bege-areia italic text-center px-3 md:px-4 lg:px-16 drop-shadow-sm max-w-prose mx-auto"
           >
             Deus Todo-Poderoso, concede que possamos lançar fora as obras das trevas e nos revestir da armadura da luz.
           </blockquote>
@@ -396,7 +396,7 @@ exports[`Snapshot baseline — componentes do ofício do dia (web) > ReadingCard
             class="absolute top-0 left-0 w-8 h-px bg-accent/30"
           />
           <p
-            class="text-sm md:text-base lg:text-lg leading-relaxed font-scripture text-foreground/90 pl-3 md:pl-4 border-l-2 border-accent/20"
+            class="text-sm md:text-base lg:text-lg leading-relaxed md:leading-relaxed lg:leading-relaxed font-scripture text-foreground/90 pl-3 md:pl-4 border-l-2 border-accent/20 max-w-[60ch] mx-auto"
           >
             Princípio do evangelho de Jesus Cristo, Filho de Deus. Como está escrito nos profetas: Eis que eu envio o meu anjo ante a tua face.
           </p>
@@ -564,7 +564,7 @@ exports[`Snapshot baseline — componentes do ofício do dia (web) > ReadingCard
             />
           </div>
           <p
-            class="text-sm md:text-base lg:text-lg leading-relaxed font-scripture text-foreground/90 pl-3 md:pl-4 border-l-2 border-accent/20"
+            class="text-sm md:text-base lg:text-lg leading-relaxed md:leading-relaxed lg:leading-relaxed font-scripture text-foreground/90 pl-3 md:pl-4 border-l-2 border-accent/20 max-w-[60ch] mx-auto"
           >
             Senhor, foste propício à tua terra; fizeste voltar o cativeiro de Jacó. Perdoaste a iniquidade do teu povo; cobriste todos os seus pecados.
           </p>
