@@ -22,12 +22,16 @@ export interface DevotionalEntry {
   meditation: MeditationResource;
 }
 
+export interface DevotionalSlot extends DevotionalEntry {
+  occurrences?: Record<number, DevotionalEntry>;
+}
+
 function t(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
 // Quaresma 1 — Gênesis 9:8-17 · Salmo 25:1-10 · 1 Pedro 3:18-22 · Marcos 1:9-15
-const week1: DevotionalEntry[] = [
+const week1: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Este É o Sinal do Pacto',
@@ -48,6 +52,28 @@ const week1: DevotionalEntry[] = [
         'Que "sinal" visível de fidelidade de Deus você já recebeu e talvez tenha esquecido de reconhecer?',
         'Como essa promessa incondicional muda sua ansiedade sobre merecer continuamente o favor de Deus?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Olharei para Ele, para Me Lembrar da Aliança Eterna',
+          text: t(`Senhor, em Gênesis 9:16 dizes sobre o arco nas
+            nuvens: "e o verei, para me lembrar da aliança eterna".
+            Antes mesmo que eu me lembre de ti, tu já te lembras da
+            tua promessa de misericórdia. Descanso hoje nessa tua
+            fidelidade que não falha. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Em Gênesis 9:16, o arco-íris não serve apenas para
+            nós olharmos; Deus mesmo olha para ele como sinal da sua
+            aliança eterna.`),
+          questions: [
+            'Em que momento recente você se sentiu esquecido, precisando lembrar da aliança fiel de Deus?',
+            'Como muda sua oração saber que Deus guarda suas promessas melhor do que nós?',
+            'Pelo que você quer agradecer ao Senhor neste início de Quaresma?',
+          ],
+        },
+      },
     },
   },
   {
@@ -71,6 +97,28 @@ const week1: DevotionalEntry[] = [
         'O que significaria entrar nesta Quaresma confiando mais na memória da misericórdia de Deus do que na sua própria memória da falha?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Todas as Veredas do Senhor São Misericórdia e Verdade',
+          text: t(`Senhor, o Salmo 25:10 afirma: "Todas as veredas do
+            Senhor são misericórdia e verdade para aqueles que guardam
+            a sua aliança." Mesmo quando o caminho da Quaresma parece
+            exigente, ele é feito de misericórdia e verdade. Guia meus
+            passos hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Deus nunca separa a sua verdade da sua
+            misericórdia — ele nos corrige com amor e nos acolhe com
+            fidelidade.`),
+          questions: [
+            'Onde você tem sentido mais a correção ou a misericórdia de Deus ultimamente?',
+            'Como você pode andar hoje em verdade e misericórdia com quem convive?',
+            'Que passo simples de fidelidade Deus pede de você hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -91,6 +139,28 @@ const week1: DevotionalEntry[] = [
         'O que significa que o batismo não é "despojamento da imundícia da carne", mas "indagação de uma boa consciência"?',
         'Como essa conexão histórica fortalece sua confiança na realidade presente da sua própria salvação?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Cristo Padeceu Uma Só Vez Pelos Pecados',
+          text: t(`Senhor Jesus, em 1 Pedro 3:18 celebramos que
+            "também Cristo padeceu uma vez pelos pecados, o justo pelos
+            injustos, para levar-nos a Deus". Não preciso repetir
+            sacrifícios para me aproximar do Pai; tu já abriste o
+            caminho de uma vez por todas. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Para levar-nos a Deus" é o objetivo da cruz:
+            remover a barreira do pecado para restaurar a comunhão com
+            o Pai.`),
+          questions: [
+            'Você tem se aproximado de Deus hoje com a liberdade de quem foi levado a ele por Cristo?',
+            'Que culpa antiga ainda tenta convencer você de que precisa pagar algo a Deus?',
+            'Por que você quer agradecer a Jesus agora?',
+          ],
+        },
+      },
     },
   },
   {
@@ -113,6 +183,28 @@ const week1: DevotionalEntry[] = [
         'O que sustentaria você numa provação que vem logo depois de um momento de proximidade genuína com Deus?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Quarenta Dias Tentado Por Satanás',
+          text: t(`Senhor Jesus, em Marcos 1:13 permaneceste no deserto
+            "quarenta dias, tentado por Satanás". Tu conheces por
+            experiência própria o peso da tentação e da solidão.
+            Fortalece-me quando eu enfrentar minhas próprias tentações
+            nesta Quaresma. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Os quarenta dias da Quaresma ecoam os quarenta dias
+            de Jesus no deserto — caminhamos com alguém que já venceu
+            a provação.`),
+          questions: [
+            'Qual é a tentação mais recorrente que você enfrenta nesta estação?',
+            'Como saber que Jesus também foi tentado muda sua confiança ao pedir ajuda?',
+            'Que prática simples te ajuda a permanecer firme hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -133,6 +225,27 @@ const week1: DevotionalEntry[] = [
         'Como essa imagem — feras e anjos coexistindo — muda sua expectativa sobre como Deus sustenta durante dificuldade, não apenas depois?',
         'Que "fera" você enfrenta hoje, precisando reconhecer também os "anjos" que já estão presentes?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'O Tempo Está Cumprido, e o Reino de Deus Está Próximo',
+          text: t(`Senhor Jesus, ao sair do deserto em Marcos 1:15,
+            anunciaste: "O tempo está cumprido, e o reino de Deus está
+            próximo. Arrependei-vos, e crede no evangelho." A Quaresma
+            é tempo oportuno para voltar o coração para ti. Renova
+            minha fé hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O chamado ao arrependimento em Marcos 1:15 vem
+            junto com a boa notícia: o Reino já se aproximou de nós.`),
+          questions: [
+            'O que precisa mudar de direção na sua rotina nesta Quaresma?',
+            'Como você pode receber hoje a boa notícia do Reino com alegria?',
+            'Que passo concreto você quer dar hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -156,6 +269,26 @@ const week1: DevotionalEntry[] = [
         'O que significaria hoje confiar que uma confirmação recebida de Deus é preparação, não isenção, para o que vem a seguir?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Tu És o Meu Filho Amado, em Quem Me Comprazo',
+          text: t(`Senhor, antes do deserto, a voz do céu declarou em
+            Marcos 1:11: "Tu és o meu Filho amado, em quem me
+            comprazo." Quando a provação tenta me fazer duvidar do meu
+            valor, firma meu coração no teu amor declarado. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A identidade de filho amado é a armadura espiritual
+            que sustenta Jesus durante toda a provação no deserto.`),
+          questions: [
+            'Em que momento você costuma duvidar de que é amado por Deus?',
+            'Como lembrar da sua identidade em Cristo fortalece você hoje?',
+            'Por que você quer agradecer ao Pai agora?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -177,11 +310,31 @@ const week1: DevotionalEntry[] = [
         'Como você quer entrar na segunda semana da Quaresma, à luz dessa reflexão?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Guia-me na Tua Verdade, e Ensina-me',
+          text: t(`Senhor, ao encerrar a primeira semana da Quaresma,
+            oro com o Salmo 25:5: "Guia-me na tua verdade, e
+            ensina-me, pois tu és o Deus da minha salvação." Entro na
+            segunda semana com coração ensinável diante de ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A Quaresma é escola de discipulado: pedimos que
+            Deus nos guie na sua verdade passo a passo.`),
+          questions: [
+            'O que você quer aprender de Deus na segunda semana da Quaresma?',
+            'Como você pode manter um coração ensinável nos próximos dias?',
+            'Com que oração você encerra este dia?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Quaresma 2 — Gênesis 17:1-7, 15-16 · Salmo 22:23-31 · Romanos 4:13-25 · Marcos 8:31-38
-const week2: DevotionalEntry[] = [
+const week2: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Anda em Minha Presença, e Sê Perfeito',
@@ -200,6 +353,28 @@ const week2: DevotionalEntry[] = [
         'O que significaria cultivar essa proximidade sustentada, dia após dia, não apenas em momentos especiais?',
         'Como a idade avançada de Abrão neste chamado te encoraja a não desistir de crescimento espiritual, independente da sua própria fase de vida?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Eu Sou o Deus Todo-Poderoso',
+          text: t(`Senhor, em Gênesis 17:1 te apresentaste a Abrão como
+            "o Deus Todo-Poderoso" antes de pedir que ele andasse na
+            tua presença. A força para ser fiel não nasce de mim, mas
+            da grandeza de quem caminha comigo. Firma meus passos em
+            ti hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Deus revela seu nome ("El Shaddai", Todo-Poderoso)
+            antes de dar a ordem — a suficiência divina precede a
+            obediência humana.`),
+          questions: [
+            'Onde você tem tentado obedecer apenas com força própria?',
+            'Como lembrar que Deus é Todo-Poderoso muda seu ânimo hoje?',
+            'Que passo de integridade você quer dar nesta semana?',
+          ],
+        },
+      },
     },
   },
   {
@@ -221,6 +396,28 @@ const week2: DevotionalEntry[] = [
         'Como a disposição de Deus de nomear antes de comprovar desafia sua necessidade de certeza visível antes de aceitar identidade?',
         'O que significaria viver hoje a partir de uma identidade dada por fé, não ainda por evidência completa?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Estabelecerei a Minha Aliança Entre Mim e Ti',
+          text: t(`Senhor, em Gênesis 17:7 prometes: "estabelecerei a
+            minha aliança entre mim e ti e a tua semente... por
+            aliança perpétua". O teu compromisso atravessa gerações e
+            não se desfaz com as nossas oscilações. Agradeço pela tua
+            aliança fiel. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A aliança eterna de Deus em Gênesis 17 dá
+            estabilidade tanto ao presente quanto ao futuro das
+            gerações.`),
+          questions: [
+            'Por quem da sua família você quer orar hoje lembrando da aliança de Deus?',
+            'Como a fidelidade eterna de Deus acalma seus medos sobre o futuro?',
+            'Pelo que você quer agradecer ao Senhor hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -244,6 +441,27 @@ const week2: DevotionalEntry[] = [
         'O que significaria orar hoje com esse escopo mais amplo em mente?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Desprezou Nem Abominou a Aflição do Aflito',
+          text: t(`Senhor, no Salmo 22:24 celebramos que "não desprezou
+            nem abominou a aflição do aflito, nem escondeu dele o seu
+            rosto". Quando me sinto pequeno ou ferido, tu não desvias
+            o olhar; tu ouves o meu clamor. Recebe hoje a minha
+            oração. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O Salmo 22 garante que Deus nunca vira o rosto
+            para quem sofre e clama por socorro.`),
+          questions: [
+            'Em que aflição atual você precisa lembrar que Deus não esconde o rosto de você?',
+            'Como você pode refletir essa mesma atenção a alguém aflito hoje?',
+            'Por que você quer louvar a Deus na congregação hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -265,6 +483,27 @@ const week2: DevotionalEntry[] = [
         'Como essa fé "realista" de Abraão — que vê a dificuldade claramente mas confia mesmo assim — desafia fé baseada em negação?',
         'Que "impossibilidade" você precisa considerar honestamente hoje, confiando ainda assim na promessa de Deus?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Dando Glória a Deus, Estando Certíssimo',
+          text: t(`Senhor, em Romanos 4:20-21 Abraão se fortaleceu na fé,
+            "dando glória a Deus, e estando certíssimo de que o que
+            ele tinha prometido também era poderoso para o fazer".
+            Quero louvar a ti antes mesmo de ver a resposta completa.
+            Fortalece hoje a minha certeza em ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Dar glória a Deus antes do cumprimento visível é a
+            marca da fé madura que confia no caráter do Prometedor.`),
+          questions: [
+            'Por qual promessa de Deus você pode dar glória hoje mesmo antes de ver tudo resolvido?',
+            'Onde a dúvida tem enfraquecido sua oração ultimamente?',
+            'Como lembrar do poder de Deus renova seu ânimo?',
+          ],
+        },
+      },
     },
   },
   {
@@ -289,6 +528,27 @@ const week2: DevotionalEntry[] = [
         'Que "caminho de sofrimento necessário" você tem evitado, preferindo uma alternativa mais confortável?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Começou a Ensinar Que Importava Que o Filho Padecesse',
+          text: t(`Senhor Jesus, em Marcos 8:31 "começou a ensinar-lhes
+            que importava que o Filho do homem padecesse muito". Tu
+            não escondeste o custo da cruz nem caminhaste para ela por
+            acidente; foste por amor. Ensina-me a aceitar a tua
+            sabedoria acima dos meus planos fáceis. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A cruz em Marcos 8:31 não é acidente trágico, mas
+            o centro necessário do plano salvador de Deus ("importava").`),
+          questions: [
+            'Onde você tem buscado um cristianismo sem renúncia nem cruz?',
+            'Como o amor voluntário de Jesus na cruz te constrange hoje?',
+            'Que decisão difícil você precisa enfrentar com coragem hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -309,6 +569,26 @@ const week2: DevotionalEntry[] = [
         'Que "negação de si mesmo" concreta você tem evitado, mesmo reconhecendo que Jesus a pede?',
         'O que significaria seguir esse chamado radical hoje, não apenas em teoria?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Que Aproveita ao Homem Ganhar Todo o Mundo?',
+          text: t(`Senhor Jesus, em Marcos 8:36 fazes uma pergunta que
+            atravessa os séculos: "Que aproveitará ao homem se ganhar
+            todo o mundo e perder a sua alma?" Livra-me de trocar o
+            que é eterno por aplausos e ganhos passageiros. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A pergunta de Jesus expõe a falsa contabilidade de
+            quem conquista tudo por fora e se esvazia por dentro.`),
+          questions: [
+            'O que você tem perseguido com tanta força que pode estar custando sua paz interior?',
+            'Como reordenar suas prioridades hoje à luz da eternidade?',
+            'O que realmente vale a pena guardar na sua vida?',
+          ],
+        },
+      },
     },
   },
   {
@@ -331,11 +611,32 @@ const week2: DevotionalEntry[] = [
         'O que você quer levar desta semana para viver mais plenamente segundo essa lógica invertida do reino de Deus?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Entregue Pelos Nossos Pecados, Ressuscitado Para Nossa Justificação',
+          text: t(`Senhor Jesus, ao encerrar esta semana, guardo o
+            resumo de Romanos 4:25: "o qual por nossos pecados foi
+            entregue, e ressuscitou para nossa justificação". Entro na
+            terceira semana da Quaresma seguro na tua entrega e na tua
+            vitória. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Cruz e ressurreição caminham juntas: Jesus pagou
+            nossa dívida e garantiu nossa nova vida diante do Pai.`),
+          questions: [
+            'Como a certeza da sua justificação em Cristo traz leveza para a próxima semana?',
+            'O que você quer agradecer ao fechar esta semana?',
+            'Com que disposição você entra na terceira semana da Quaresma?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Quaresma 3 — Êxodo 20:1-17 · Salmo 19 · 1 Coríntios 1:22-25 · João 2:13-22
-const week3: DevotionalEntry[] = [
+const week3: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Eu Sou o Senhor Teu Deus, Que Te Tirei da Terra do Egito',
@@ -355,6 +656,28 @@ const week3: DevotionalEntry[] = [
         'Como essa ordem — graça primeiro, depois lei — muda sua relação com regras e disciplinas espirituais?',
         'De que "Egito" — escravidão específica — Deus já te libertou, e como isso deveria moldar sua obediência grata hoje?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Lembra-te do Dia do Sábado, Para o Santificar',
+          text: t(`Senhor, em Êxodo 20:8 ordenaste o descanso como
+            mandamento: "Lembra-te do dia do sábado, para o santificar."
+            Não fui criado para produzir sem parar como escravo no
+            Egito; fui chamado a descansar na tua provisão. Ensina-me
+            a descansar em ti hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O mandamento do descanso lembra ao povo liberto que
+            seu valor não está na produção incessante, mas em pertencer
+            a Deus.`),
+          questions: [
+            'O que tem impedido você de descansar de verdade sem culpa?',
+            'Como você pode honrar um ritmo saudável de pausa e adoração esta semana?',
+            'Que confiança em Deus o descanso revela?',
+          ],
+        },
+      },
     },
   },
   {
@@ -377,6 +700,27 @@ const week3: DevotionalEntry[] = [
         'O que significaria examinar hoje, honestamente, onde sua lealdade última realmente está direcionada?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Cobiçarás',
+          text: t(`Senhor, o último mandamento em Êxodo 20:17 vai direto
+            ao coração: "Não cobiçarás." Antes mesmo de qualquer ação
+            visível, tu vês os desejos que alimentamos por dentro.
+            Liberta-me da comparação e ensina-me o contentamento hoje.
+            Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Não cobiçarás" mostra que a lei de Deus sempre
+            alcançou as intenções do coração, não apenas atos externos.`),
+          questions: [
+            'Em que área você tem se comparado com o que o outro tem?',
+            'Pelo que você pode agradecer na sua própria vida hoje?',
+            'Como o contentamento traz paz ao coração?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -397,6 +741,27 @@ const week3: DevotionalEntry[] = [
         'Que mandamento específico já foi, para você, verdadeiramente "mais doce que o mel"?',
         'O que ajudaria você a redescobrir esse tipo de prazer genuíno na obediência?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Sejam Agradáveis as Palavras da Minha Boca',
+          text: t(`Senhor, o Salmo 19:14 encerra com uma oração simples:
+            "Sejam agradáveis as palavras da minha boca e a meditação
+            do meu coração perante a tua face, Senhor, rocha minha e
+            redentor meu!" Alinha o que falo por fora com o que penso
+            por dentro hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A oração final do Salmo 19 pede coerência entre
+            lábios e coração diante de Deus, nossa rocha e redentor.`),
+          questions: [
+            'Que palavra sua hoje pode trazer encorajamento a alguém?',
+            'Há algum pensamento recorrente que precisa ser entregue a Deus?',
+            'Como começar o dia com essa oração muda suas conversas?',
+          ],
+        },
+      },
     },
   },
   {
@@ -420,6 +785,27 @@ const week3: DevotionalEntry[] = [
         'Como manter fidelidade a essa mensagem desafiadora sem se envergonhar dela?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'A Loucura de Deus É Mais Sábia do Que os Homens',
+          text: t(`Senhor, em 1 Coríntios 1:25 Paulo declara: "a
+            loucura de Deus é mais sábia do que os homens; e a
+            fraqueza de Deus é mais forte do que os homens". Onde o
+            mundo só vê derrota na cruz, tu revelas a tua sabedoria e
+            o teu poder. Confio na tua sabedoria hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A cruz inverte os critérios humanos de poder e
+            sabedoria: é na entrega que Deus vence.`),
+          questions: [
+            'Onde você tem buscado soluções apenas pela lógica do mundo em vez da sabedoria de Cristo?',
+            'Como a força de Deus se manifesta na sua fraqueza hoje?',
+            'Por que você quer agradecer a Jesus agora?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -440,6 +826,27 @@ const week3: DevotionalEntry[] = [
         'Como distinguir zelo genuíno e apropriado de raiva destrutiva ou desproporcional?',
         'Que purificação ativa, não apenas desaprovação passiva, você precisa realizar em alguma área da sua vida?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'O Zelo da Tua Casa Me Devorará',
+          text: t(`Senhor Jesus, os discípulos se lembraram em João
+            2:17: "O zelo da tua casa me devorará." Tu não tratas a
+            adoração com indiferença; tu desejas um coração inteiro e
+            verdadeiro. Desperta em mim um zelo amoroso pelo que
+            importa. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O zelo de Jesus nasce do amor pelo Pai e pelo
+            povo que deveria encontrar ali um lugar de oração.`),
+          questions: [
+            'O que tem despertado apatia ou indiferença na sua vida espiritual?',
+            'Como você pode cuidar com mais reverência do seu tempo com Deus?',
+            'Que distração precisa sair da mesa do seu coração hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -463,6 +870,27 @@ const week3: DevotionalEntry[] = [
         'O que significaria confiar hoje numa palavra de Deus cujo significado completo ainda não compreende?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Em Três Dias o Levantarei',
+          text: t(`Senhor Jesus, em João 2:19 anunciaste a vitória sobre
+            a morte antes mesmo da cruz: "em três dias o levantarei".
+            Mesmo quando tudo parece ruir, tu já tens a última palavra
+            de vida. Firma hoje a minha esperança na tua ressurreição.
+            Amém.`),
+        },
+        meditation: {
+          prompt: t(`Na Quaresma, olhamos para a cruz sabendo que o
+            terceiro dia já está garantido pela palavra de Jesus.`),
+          questions: [
+            'Que situação difícil hoje precisa ser vista à luz do terceiro dia?',
+            'Como a certeza da ressurreição sustenta sua perseverança?',
+            'O que você quer entregar a Jesus agora?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -485,11 +913,32 @@ const week3: DevotionalEntry[] = [
         'O que você quer levar desta semana para aprofundar essa fé madura e integrada?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Ele Mesmo Sabia o Que Havia no Homem',
+          text: t(`Senhor Jesus, ao encerrar esta semana, lembro João
+            2:25: "não necessitava de que alguém testificasse do
+            homem, porque ele bem sabia o que havia no homem". Conheces
+            as minhas fraquezas e ainda assim me amas. Entro na quarta
+            semana da Quaresma na tua graça. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Não precisamos fingir diante de Jesus: ele nos
+            conhece por inteiro e nos chama para caminhar com ele.`),
+          questions: [
+            'Que sinceridade você quer levar para a quarta semana da Quaresma?',
+            'Como saber que Jesus conhece seu coração traz alívio?',
+            'Com que oração você encerra este dia?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Quaresma 4 — Números 21:4-9 · Salmo 107:1-3, 17-22 · Efésios 2:1-10 · João 3:14-21
-const week4: DevotionalEntry[] = [
+const week4: DevotionalSlot[] = [
   {
     prayer: {
       title: 'A Alma do Povo Impacientou-se',
@@ -509,6 +958,27 @@ const week4: DevotionalEntry[] = [
         'Como distinguir entre expressar cansaço honesto e cair em murmuração destrutiva?',
         'Que "caminho longo" você está atravessando agora que exige essa vigilância contra a impaciência se transformar em rebeldia?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Temos Pecado, Porque Falamos Contra o Senhor',
+          text: t(`Senhor, em Números 21:7 o povo reconheceu seu erro:
+            "Temos pecado, porque temos falado contra o Senhor e
+            contra ti." A confissão sincera interrompe o ciclo da
+            murmuração e abre espaço para a tua cura. Ensina-me a
+            admitir minhas falhas sem desculpas hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Em Números 21, a restauração começa quando o povo
+            nomeia a murmuração como pecado em vez de justificá-la.`),
+          questions: [
+            'Que queixa recente você precisa reconhecer honestamente diante de Deus?',
+            'Como a confissão limpa o coração para receber o cuidado de Deus?',
+            'O que você pode agradecer hoje mesmo no meio do caminho?',
+          ],
+        },
+      },
     },
   },
   {
@@ -532,6 +1002,28 @@ const week4: DevotionalEntry[] = [
         'Que "serpente de bronze" — solução simples mas estranha — você precisa aceitar hoje?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Se Alguém Olhar Para Ela, Viverá',
+          text: t(`Senhor, em Números 21:8-9 a promessa era direta:
+            "todo o que for mordido, olhando para ela, viverá". Não
+            era preciso força física nem merecimento; bastava levantar
+            os olhos com fé. Levanto hoje os meus olhos para Cristo
+            crucificado. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Olhar para o sinal erguido no deserto antecipa a
+            simplicidade da fé em Cristo: vida recebida pelo olhar
+            confiante.`),
+          questions: [
+            'O que tem mantido seus olhos baixos no problema em vez de levantados para Cristo?',
+            'Como a simplicidade desse olhar de fé traz alívio hoje?',
+            'Por quem você quer orar pedindo cura e vida hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -550,6 +1042,27 @@ const week4: DevotionalEntry[] = [
         'Que ferida você precisa trazer hoje diante dessa promessa de cura pela palavra?',
         'Como cultivar mais expectativa de que a Escritura tem poder real de cura, não apenas informação?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Dai Graças ao Senhor, Porque Ele É Bom',
+          text: t(`Senhor, o Salmo 107:1 abre com um convite firme:
+            "Louvai ao Senhor, porque ele é bom, porque a sua
+            benignidade é para sempre." Mesmo antes de todas as
+            respostas chegarem, a tua bondade já é certa. Recebe hoje
+            a minha gratidão. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A gratidão no Salmo 107 nasce do caráter eterno de
+            Deus ("ele é bom"), não apenas da ausência de problemas.`),
+          questions: [
+            'Por qual prova da bondade de Deus você quer dar graças hoje?',
+            'Como o louvor muda o clima do seu coração nesta semana?',
+            'Quem precisa ouvir uma palavra de gratidão sua hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -572,6 +1085,28 @@ const week4: DevotionalEntry[] = [
         'O que significaria descansar hoje completamente nessa graça já concedida, sem tentativa de contribuição própria?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Criados em Cristo Jesus Para Boas Obras',
+          text: t(`Senhor, em Efésios 2:10 Paulo completa o quadro:
+            "somos feitura sua, criados em Cristo Jesus para as boas
+            obras, as quais Deus preparou para que andássemos nelas".
+            Salvo pela graça, agora caminho com alegria nas boas obras
+            que preparaste para mim. Amém.`),
+        },
+        meditation: {
+          prompt: t(`As boas obras não compram a salvação; elas são o
+            caminho preparado por Deus para quem já foi salvo pela
+            graça.`),
+          questions: [
+            'Qual boa obra simples Deus colocou no seu caminho hoje?',
+            'Como você pode servir alguém sem esperar nada em troca?',
+            'Que alegria há em saber que você é "feitura" de Deus?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -592,6 +1127,28 @@ const week4: DevotionalEntry[] = [
         'Como essa clareza sobre o propósito de Jesus muda sua própria abordagem ao testemunhar sua fé a outros?',
         'O que significaria hoje priorizar oferecer graça, deixando o julgamento para Deus?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Deus É Riquíssimo em Misericórdia',
+          text: t(`Senhor, em Efésios 2:4 Paulo celebra que "Deus, que
+            é riquíssimo em misericórdia, pelo seu muito amor com que
+            nos amou... nos vivificou juntamente com Cristo". Não
+            economizas graça comigo; teu amor é abundante. Recebo hoje
+            a tua misericórdia. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Riquíssimo em misericórdia" mostra que o coração
+            de Deus transborda compaixão mesmo quando estávamos mortos
+            em nossos delitos.`),
+          questions: [
+            'Onde você tem tratado Deus como se ele fosse econômico em misericórdia?',
+            'Como esse "muito amor" transforma sua visão sobre si mesmo hoje?',
+            'A quem você pode estender misericórdia generosa hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -615,6 +1172,26 @@ const week4: DevotionalEntry[] = [
         'O que significaria escolher deliberadamente a luz hoje, mesmo quando ela expõe algo desconfortável?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Quem Crê Nele Não É Condenado',
+          text: t(`Senhor Jesus, em João 3:18 declaras com clareza:
+            "Quem crê nele não é condenado." Quando a voz da acusação
+            tenta me prender ao passado, firmo meu coração na tua
+            palavra que absolve e dá vida. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Em Cristo, a condenação dá lugar à liberdade —
+            caminhamos na luz porque não temos mais medo do juízo.`),
+          questions: [
+            'Que culpa antiga você precisa deixar para trás hoje?',
+            'Como a ausência de condenação em Cristo traz paz à sua consciência?',
+            'O que você quer agradecer a Jesus nesta semana?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -637,11 +1214,32 @@ const week4: DevotionalEntry[] = [
         'O que você quer levar desta semana para viver com mais disposição de transparência diante de Deus e dos outros?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Clamaram ao Senhor na Sua Angústia',
+          text: t(`Senhor, ao encerrar a quarta semana da Quaresma,
+            lembro o refrão do Salmo 107:19: "Então clamaram ao Senhor
+            na sua angústia, e os livrou das suas dificuldades." Entro
+            na quinta semana confiando que sempre ouves o nosso clamor.
+            Amém.`),
+        },
+        meditation: {
+          prompt: t(`O clamor sincero na angústia nunca volta vazio —
+            Deus ouve e liberta no tempo certo.`),
+          questions: [
+            'O que você quer levar desta semana para a quinta semana da Quaresma?',
+            'Que situação você entrega em clamor confiante a Deus hoje?',
+            'Com que oração você encerra este dia?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Quaresma 5 — Jeremias 31:31-34 · Salmo 51:1-12 · Hebreus 5:5-10 · João 12:20-33
-const week5: DevotionalEntry[] = [
+const week5: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Porei a Minha Lei no Seu Interior',
@@ -661,6 +1259,28 @@ const week5: DevotionalEntry[] = [
         'O que significa, na prática, ter a lei "escrita no coração" em vez de apenas conhecida intelectualmente?',
         'Que área da sua obediência ainda parece imposta de fora, esperando ser genuinamente internalizada?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Todos Me Conhecerão, Desde o Menor até o Maior',
+          text: t(`Senhor, na nova aliança de Jeremias, ninguém mais
+            precisará dizer ao próximo "conhece ao Senhor", pois todos
+            te conhecerão diretamente. Tira de mim a fé de segunda mão,
+            apoiada apenas no relato alheio, e dá-me conhecimento vivo e
+            pessoal de ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O pacto prometido em Jeremias 31 democratiza o
+            conhecimento de Deus: não fica restrito a especialistas ou
+            mediadores, mas alcança "desde o menor até o maior".`),
+          questions: [
+            'Em que momentos sua fé se apoia mais no que outros dizem sobre Deus do que no seu próprio convívio com Ele?',
+            'O que muda quando o conhecimento de Deus deixa de ser privilégio de poucos e se torna acessível ao menor?',
+            'Que passo prático aprofunda hoje seu conhecimento pessoal de Deus?',
+          ],
+        },
+      },
     },
   },
   {
@@ -683,6 +1303,29 @@ const week5: DevotionalEntry[] = [
         'Como viver hoje com a certeza plena de que Deus realmente não guarda mais contra você o que já foi perdoado?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Como a Aliança Que Fiz com Seus Pais',
+          text: t(`Senhor, reconheces que a antiga aliança foi
+            quebrada, mesmo tendo sido tu marido fiel para com o teu
+            povo. Agradeço porque não respondes à nossa infidelidade
+            desistindo de nós, mas inaugurando uma aliança mais profunda
+            e resistente. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Deus não nega o fracasso histórico da antiga
+            aliança; Ele parte dessa realidade para prometer algo novo,
+            mostrando que a graça trabalha com a história real, não
+            com ilusões.`),
+          questions: [
+            'Como você reage quando percebe que quebrou promessas que fez a Deus no passado?',
+            'O que revela sobre o caráter de Deus o fato de Ele responder à quebra com uma nova aliança?',
+            'Onde você precisa aceitar um recomeço real em vez de tentar remendar o que já ruiu?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -703,6 +1346,28 @@ const week5: DevotionalEntry[] = [
         'Que área específica do seu coração precisa dessa criação renovada, não apenas ajuste superficial?',
         'Como pedir essa obra criativa de Deus, confiando que ela é possível, mesmo diante de padrões antigos e arraigados?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Retires de Mim o Teu Santo Espírito',
+          text: t(`Senhor, no Salmo 51, o salmista teme perder tua
+            presença e suplica: "não me lances fora da tua presença, e
+            não retires de mim o teu Santo Espírito." Que meu maior
+            desejo não seja apenas alívio da culpa, mas permanecer na tua
+            comunhão. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O pecado fere sobretudo o relacionamento: o maior
+            temor do salmista não é a punição externa, mas a distância
+            espiritual da presença de Deus.`),
+          questions: [
+            'Quando você erra, teme mais as consequências externas ou o esfriamento da comunhão com Deus?',
+            'O que significa pedir que Deus devolva "a alegria da tua salvação"?',
+            'Como cultivar hoje uma sensibilidade que valoriza a presença de Deus acima de tudo?',
+          ],
+        },
+      },
     },
   },
   {
@@ -726,6 +1391,28 @@ const week5: DevotionalEntry[] = [
         'Que "sofrimento" atual poderia estar sendo, mesmo que dolorosamente, uma escola real de obediência mais profunda?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Com Forte Clamor e Lágrimas',
+          text: t(`Senhor Jesus, nos dias da tua carne, ofereceste
+            orações e súplicas "com forte clamor e lágrimas" àquele que
+            podia livrar-te da morte, e foste ouvido por causa da tua
+            piedade. Obrigado por não desprezares o pranto humano, mas
+            tê-lo santificado na tua própria oração. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Hebreus 5 mostra um Jesus profundamente humano em
+            oração: clamor forte e lágrimas fazem parte da piedade
+            autêntica, não são sinal de falta de fé.`),
+          questions: [
+            'Você associa lágrimas e clamor intenso a fraqueza espiritual ou os reconhece como oração legítima?',
+            'O que significa dizer que Jesus "foi ouvido" mesmo passando pela cruz?',
+            'Que dor você precisa trazer hoje diante de Deus sem filtro nem formalidade?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -745,6 +1432,28 @@ const week5: DevotionalEntry[] = [
         'Como esse princípio se aplica não apenas à morte física de Jesus, mas a transformações menores na sua própria vida?',
         'O que significaria aceitar hoje um "morrer" necessário para o fruto que você genuinamente deseja?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Queríamos Ver a Jesus',
+          text: t(`Senhor Jesus, uns gregos se aproximaram de Filipe
+            com um pedido simples: "queríamos ver a Jesus." Esse pedido
+            marcou o início da tua hora. Desperta em mim esse mesmo
+            desejo direto e sem rodeios de contemplar quem tu és.
+            Amém.`),
+        },
+        meditation: {
+          prompt: t(`A chegada dos gregos sinaliza que o alcance do
+            evangelho ultrapassa fronteiras; ver a Jesus de verdade
+            exige olhar para a cruz que se aproxima.`),
+          questions: [
+            'O que você espera encontrar quando diz que quer "ver a Jesus"?',
+            'Como sua vida pode servir de ponte para que outras pessoas também se aproximem de Cristo?',
+            'Em meio a tantas vozes religiosas, o que mantém seu foco simples no próprio Jesus?',
+          ],
+        },
+      },
     },
   },
   {
@@ -769,6 +1478,28 @@ const week5: DevotionalEntry[] = [
         'Que "hora difícil" você está enfrentando que precisa dessa mesma honestidade seguida de reafirmação de propósito?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Pai, Glorifica o Teu Nome',
+          text: t(`Senhor Jesus, em vez de pedir fuga da tua hora,
+            oraste: "Pai, glorifica o teu nome", e uma voz do céu
+            respondeu que já o havia glorificado e o glorificaria
+            outra vez. Dá-me coragem para buscar a glória do Pai mesmo
+            quando o caminho passa pela entrega. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A oração de Jesus desloca o centro do pedido: da
+            autopreservação para a glória de Deus, encontrando resposta
+            direta do céu.`),
+          questions: [
+            'Nas suas decisões difíceis, o critério principal tem sido sua segurança ou a glória de Deus?',
+            'Como você discerne que Deus está sendo glorificado em uma situação que não parece vitoriosa aos olhos humanos?',
+            'Que pedido seu hoje precisa ser reorientado para "Pai, glorifica o teu nome"?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -790,10 +1521,32 @@ const week5: DevotionalEntry[] = [
         'Como você quer entrar no Domingo de Ramos e na Semana Santa, carregando essa confiança no poder atrativo da cruz?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Agora É o Juízo Deste Mundo',
+          text: t(`Senhor Jesus, declaraste que na tua hora "o
+            príncipe deste mundo será expulso". A cruz não é derrota
+            diante das trevas, mas o julgamento definitivo que desarma
+            o mal. Entra comigo na Semana Santa como vencedor que
+            liberta os cativos. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Para João, a cruz é paradoxalmente o tribunal
+            onde o poder do mal é destronado, abrindo caminho para a
+            libertação de todos os que são atraídos por Cristo.`),
+          questions: [
+            'Onde você ainda enxerga o mal como invencível, esquecendo que a cruz já decretou seu juízo?',
+            'De que maneira a vitória paradoxal da cruz redefine o que você entende por poder?',
+            'Com que disposição espiritual você se prepara para acompanhar os passos da Semana Santa?',
+          ],
+        },
+      },
+    },
   },
 ];
 
-const lentB: Record<number, DevotionalEntry[]> = {
+const lentB: Record<number, DevotionalSlot[]> = {
   1: week1,
   2: week2,
   3: week3,

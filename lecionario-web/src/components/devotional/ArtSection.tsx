@@ -91,45 +91,48 @@ export function ArtSection({ date }: { date?: Date | string }) {
       </p>
 
       <div className="max-w-3xl mx-auto px-4">
-        <div className="bg-card/50 rounded-xl border border-accent/15 p-6 md:p-8 shadow-sm">
-          {imageUrl && (
-            <div className="overflow-hidden rounded-lg shadow-md mb-6 max-h-[500px] flex items-center justify-center bg-black/5">
-              <img
-                key={imageAttempt}
-                src={imageUrl}
-                alt={buildAlt(artwork)}
-                className="max-h-[500px] w-auto object-contain mx-auto transition-transform duration-500 hover:scale-[1.02]"
-                loading="lazy"
-                onError={() => {
-                  // 1 retry (rede instável costuma ser transitória); se
-                  // falhar de novo, some com a mesma graça de sempre em
-                  // vez de deixar um espaço em branco indefinidamente.
-                  if (imageAttempt === 0) setImageAttempt(1);
-                  else setImageFailed(true);
-                }}
-              />
-            </div>
-          )}
-          <h3 className="text-xl md:text-2xl font-display text-secondary">
-            {artwork.title}
-            {artwork.year ? ` (${artwork.year})` : ''}
-          </h3>
-          <p className="text-sm md:text-base italic text-muted-foreground mt-1">
-            {artwork.artistOrDirector}
-          </p>
-          {relatedPassages.length > 0 && (
-            <p className="text-xs md:text-sm italic text-muted-foreground mt-3">
-              Relacionada a {relatedPassages}
+        <div className="classic-frame texture-parchment shadow-xl">
+          <div className="relative z-10">
+            {imageUrl && (
+              <div className="overflow-hidden rounded-lg shadow-md mb-6 max-h-[500px] flex items-center justify-center bg-black/5">
+                <img
+                  key={imageAttempt}
+                  src={imageUrl}
+                  alt={buildAlt(artwork)}
+                  className="max-h-[500px] w-auto object-contain mx-auto transition-transform duration-500 hover:scale-[1.02]"
+                  loading="lazy"
+                  onError={() => {
+                    // 1 retry (rede instável costuma ser transitória); se
+                    // falhar de novo, some com a mesma graça de sempre em
+                    // vez de deixar um espaço em branco indefinidamente.
+                    if (imageAttempt === 0) setImageAttempt(1);
+                    else setImageFailed(true);
+                  }}
+                />
+              </div>
+            )}
+            <h3 className="text-xl md:text-2xl font-display text-secondary">
+              {artwork.title}
+              {artwork.year ? ` (${artwork.year})` : ''}
+            </h3>
+            <p className="text-sm md:text-base italic text-muted-foreground mt-1">
+              {artwork.artistOrDirector}
             </p>
-          )}
-          <a
-            href={artworkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-6 py-2.5 text-[11px] md:text-xs uppercase tracking-[0.2em] font-bold text-accent-texto transition-all hover:border-accent/50 hover:bg-accent/15"
-          >
-            Ver obra completa ↗
-          </a>
+            {relatedPassages.length > 0 && (
+              <p className="text-xs md:text-sm italic text-muted-foreground mt-3">
+                Relacionada a {relatedPassages}
+              </p>
+            )}
+            <a
+              href={artworkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-6 py-2.5 text-[11px] md:text-xs uppercase tracking-[0.2em] font-bold text-accent-texto transition-all hover:border-accent/50 hover:bg-accent/15"
+            >
+              Ver obra completa ↗
+            </a>
+          </div>
+          <div className="classic-frame-footer" />
         </div>
       </div>
     </section>

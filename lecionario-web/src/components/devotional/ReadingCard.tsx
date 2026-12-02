@@ -117,7 +117,7 @@ export function ReadingCard({ reading, index }: ReadingCardProps) {
                   <span className="w-16 h-px bg-accent/30" />
                 </div>
               )}
-              <p className="text-sm md:text-base lg:text-lg leading-relaxed font-scripture text-foreground/90 pl-3 md:pl-4 border-l-2 border-accent/20">
+              <p className="text-sm md:text-base lg:text-lg leading-relaxed md:leading-relaxed lg:leading-relaxed font-scripture text-foreground/90 pl-3 md:pl-4 border-l-2 border-accent/20 max-w-[60ch] mx-auto">
                 {reading.text}
               </p>
               {/* Ação única por card, centrada no rodapé — mesmo padrão

@@ -65,13 +65,13 @@ O **Lecionário** é um convite à oração e reflexão profunda. Inspirado na r
 
 ### Web (lecionario-web)
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 15 (App Router) e React 19
 - **Linguagem**: TypeScript (strict)
 - **Estilização**: Tailwind CSS
 - **Componentes**: shadcn/ui + Lucide Icons
 - **Dados**: JSON bundlados (sem backend)
 - **Estado**: TanStack React Query
-- **Testes**: Vitest
+- **Testes**: Vitest (unitários) e Playwright (E2E: acessibilidade com axe-core, "API fora" e offline)
 - **Infra**: Docker, Husky, GitHub Actions
 
 ### Mobile (lecionario-mobile)
@@ -79,7 +79,7 @@ O **Lecionário** é um convite à oração e reflexão profunda. Inspirado na r
 - **Framework**: Expo 54 / React Native 0.81
 - **Linguagem**: TypeScript
 - **Cache**: AsyncStorage
-- **Navegação**: Expo Router
+- **Navegação**: React Navigation (abas inferiores)
 
 ---
 
@@ -87,7 +87,7 @@ O **Lecionário** é um convite à oração e reflexão profunda. Inspirado na r
 
 ### Pré-requisitos
 
-- Node.js 18+
+- Node.js 22+
 - npm
 
 ### Instalação

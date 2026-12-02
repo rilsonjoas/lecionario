@@ -22,12 +22,16 @@ export interface DevotionalEntry {
   meditation: MeditationResource;
 }
 
+export interface DevotionalSlot extends DevotionalEntry {
+  occurrences?: Record<number, DevotionalEntry>;
+}
+
 function t(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
 // Advento 1 — Isaías 64:1-9 · Salmo 80:1-7, 17-19 · 1 Coríntios 1:3-9 · Marcos 13:24-37
-const week1: DevotionalEntry[] = [
+const week1: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Se Fendesses os Céus',
@@ -47,6 +51,29 @@ const week1: DevotionalEntry[] = [
         'Como lidar com a diferença entre o "fendesses os céus" que pedimos e a forma silenciosa como Deus frequentemente age?',
         'Que situação você gostaria que Deus "descesse" de forma inconfundível hoje?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Desde a Antiguidade Não Se Ouviu',
+          text: t(`Senhor, em Isaías 64:4 lemos que "desde a antiguidade
+            não se ouviu... que outro Deus além de ti trabalhe para
+            aquele que nele espera". Tua ação supera nossa imaginação e
+            acontece mesmo enquanto esperamos em silêncio. Ensina-me a
+            esperar em ti com confiança ativa neste início de Advento.
+            Amém.`),
+        },
+        meditation: {
+          prompt: t(`Isaías lembra que Deus age "para aquele que nele
+            espera" — a espera cristã nunca é tempo perdido, porque Deus
+            está trabalhando nos bastidores.`),
+          questions: [
+            'Em que área você tem sentido que esperar em Deus é perda de tempo?',
+            'Como muda sua postura saber que Deus trabalha em favor de quem nele espera?',
+            'O que você pode entregar hoje nas mãos de Deus, confiando no agir dele?',
+          ],
+        },
+      },
     },
   },
   {
@@ -68,6 +95,28 @@ const week1: DevotionalEntry[] = [
         'Que área da sua vida você precisa entregar novamente às mãos do oleiro hoje?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Te Ires Sobremodo, Senhor',
+          text: t(`Senhor, Isaías 64:9 suplica com humildade: "Não te
+            ires sobremodo, Senhor, nem perpetuamente te lembres da
+            iniquidade; olha, pois, somos todos o teu povo." Não
+            apelo aos meus méritos, mas à tua misericórdia de Pai.
+            Recebe-me hoje pelo teu amor fiel. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O profeta termina o lamento apelando ao vínculo de
+            aliança: "somos todos o teu povo" — a graça é maior do que
+            a nossa falha.`),
+          questions: [
+            'Você costuma se aproximar de Deus tentando provar mérito ou apelando à misericórdia dele?',
+            'Que culpa antiga você ainda carrega, esquecendo que Deus não se lembra perpetuamente da iniquidade?',
+            'Como o título "teu povo" te dá segurança para recomeçar hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -87,6 +136,28 @@ const week1: DevotionalEntry[] = [
         'O que sustenta a persistência de continuar orando por restauração, mesmo quando ela demora?',
         'Que "resplandecer do rosto de Deus" você mais precisa hoje?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Ó Pastor de Israel, Dá Ouvidos',
+          text: t(`Senhor, o Salmo 80:1 começa invocando: "Ó Pastor de
+            Israel, dá ouvidos; tu que guias a José como a um
+            rebanho." Mesmo quando me sinto perdido no deserto do
+            Advento, tu conheces cada ovelha pelo nome. Ouve hoje o
+            meu clamor e guia meus passos. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Chamar Deus de "Pastor de Israel" lembra que ele
+            não é um juiz distante, mas quem guia, protege e procura o
+            rebanho.`),
+          questions: [
+            'Em que decisão atual você precisa ouvir a voz do Pastor?',
+            'Como muda sua oração quando você fala com Deus como ovelha que confia no Pastor?',
+            'Onde você percebeu a condução cuidadosa de Deus recentemente?',
+          ],
+        },
+      },
     },
   },
   {
@@ -108,6 +179,28 @@ const week1: DevotionalEntry[] = [
         'Como viver com essa confiança de suficiência presente muda sua ansiedade sobre o futuro?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Fiel É Deus, Pelo Qual Fostes Chamados',
+          text: t(`Senhor, em 1 Coríntios 1:9 Paulo ancora nossa
+            esperança: "Fiel é Deus, pelo qual fostes chamados para a
+            comunhão de seu Filho Jesus Cristo." A minha constância
+            oscila, mas a tua fidelidade não muda. Firma meu coração na
+            comunhão contigo hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A segurança do cristão não repousa na força da
+            própria fé, mas na fidelidade daquele que nos chamou para a
+            comunhão com seu Filho.`),
+          questions: [
+            'Quando sua fé oscila, onde você busca firmeza: em si mesmo ou na fidelidade de Deus?',
+            'O que significa viver em "comunhão com seu Filho" no meio da rotina de hoje?',
+            'Por qual prova da fidelidade de Deus você pode agradecer agora?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -127,6 +220,28 @@ const week1: DevotionalEntry[] = [
         'Como a soberania de Cristo sobre até os elementos mais permanentes muda sua reação a essas incertezas?',
         'O que significaria enfrentar notícias alarmantes com fé, não com pânico?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'As Minhas Palavras Não Hão de Passar',
+          text: t(`Senhor Jesus, em Marcos 13:31 declaras: "O céu e a
+            terra passarão, mas as minhas palavras não hão de passar."
+            Tudo ao meu redor muda, envelhece ou falha, mas a tua
+            palavra permanece firme. Constrói hoje minha casa interior
+            sobre aquilo que não passa. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Em meio a um discurso sobre o fim do mundo visível,
+            Jesus oferece a única âncora inabalável: suas próprias
+            palavras.`),
+          questions: [
+            'Em que coisas passageiras você tem investido mais energia do que na palavra eterna de Cristo?',
+            'Qual promessa de Jesus tem sustentado você nos momentos de instabilidade?',
+            'Como você pode dar mais espaço à Palavra de Deus hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -148,6 +263,28 @@ const week1: DevotionalEntry[] = [
         'O que os "ramos tenros" da sua própria vida sugerem sobre o que está por vir?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'O Filho do Homem Vindo nas Nuvens',
+          text: t(`Senhor Jesus, em Marcos 13:26 prometes que verão
+            "o Filho do homem vindo nas nuvens com grande poder e
+            glória". O mesmo Jesus que veio na humildade da manjedoura
+            voltará em glória para completar sua obra. Que essa dupla
+            certeza alegre meu Advento hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O Advento olha em duas direções ao mesmo tempo:
+            para trás, celebrando o nascimento em Belém, e para frente,
+            aguardando a volta em glória.`),
+          questions: [
+            'Você costuma lembrar que o Advento também celebra a segunda vinda de Cristo?',
+            'Como a esperança da volta gloriosa de Jesus muda sua perspectiva sobre injustiças atuais?',
+            'O que você gostaria que estivesse diferente na sua vida quando Cristo voltar?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -168,11 +305,34 @@ const week1: DevotionalEntry[] = [
         'Como você quer entrar na segunda semana do Advento, à luz dessa instrução?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Deu a Cada Um a Sua Tarefa',
+          text: t(`Senhor Jesus, na parábola de Marcos 13:34, o dono da
+            casa antes de partir "deu autoridade aos seus servos, e a
+            cada um a sua tarefa". Vigiar não é ficar parado olhando
+            para o céu, mas cumprir com amor a tarefa que me
+            confiaste hoje. Faze-me fiel no pequeno ao entrar na nova
+            semana. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Em Marcos 13, a vigilância se expressa no serviço
+            fiel: cada servo tem uma tarefa concreta enquanto aguarda o
+            retorno do Senhor.`),
+          questions: [
+            'Qual é a "tarefa" concreta que Deus colocou nas suas mãos nesta fase da vida?',
+            'Você tem sido fiel no cotidiano enquanto espera grandes respostas de Deus?',
+            'Como você quer servir com alegria na segunda semana do Advento?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Advento 2 — Isaías 40:1-11 · Salmo 85:1-2, 8-13 · 2 Pedro 3:8-15a · Marcos 1:1-8
-const week2: DevotionalEntry[] = [
+const week2: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Consolai, Consolai o Meu Povo',
@@ -190,6 +350,28 @@ const week2: DevotionalEntry[] = [
         'Quem ao seu redor precisa de consolo genuíno de você hoje, antes de qualquer correção ou conselho?',
         'O que significaria começar sua oração hoje simplesmente recebendo consolo, sem pedir nada mais?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Como Pastor Apascentará o Seu Rebanho',
+          text: t(`Senhor, em Isaías 40:11 revelas teu cuidado íntimo:
+            "Como pastor apascentará o seu rebanho; entre os seus
+            braços recolherá os cordeirinhos." Não me carregas à
+            distância, mas junto ao peito. Quando minhas forças
+            faltam, acolhe-me nos teus braços hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O mesmo capítulo que anuncia a majestade cósmica
+            de Deus termina com a imagem terna do pastor que carrega os
+            cordeiros no colo.`),
+          questions: [
+            'Em que momento recente você se sentiu fraco como um cordeiro que precisa ser carregado?',
+            'Você permite que Deus te carregue ou insiste em provar força própria?',
+            'Como você pode refletir essa ternura pastoral com alguém vulnerável hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -212,6 +394,28 @@ const week2: DevotionalEntry[] = [
         'Como esses dois movimentos opostos trabalham juntos para preparar o caminho de Deus em você?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'A Palavra do Nosso Deus Subsiste Eternamente',
+          text: t(`Senhor, Isaías 40:8 contrasta nossa fragilidade com
+            a tua constância: "Seca-se a erva, e cai a flor, porém a
+            palavra de nosso Deus subsiste eternamente." Meus planos
+            murcham rápido, mas a tua promessa não envelhece. Firma
+            hoje minha esperança no que é eterno. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Reconhecer que somos como a erva do campo não é
+            desespero; é liberdade para apoiar a vida na única realidade
+            que não seca.`),
+          questions: [
+            'Que projeto ou segurança humana tem se mostrado tão frágil quanto a flor do campo?',
+            'Qual palavra de Deus permanece firme na sua história apesar das mudanças?',
+            'Como viver hoje com menos apego ao que passa e mais confiança no que permanece?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -231,6 +435,28 @@ const week2: DevotionalEntry[] = [
         'Como Deus consegue unir essas qualidades sem contradição?',
         'Que situação específica pede essa mesma harmonia de você hoje?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Escutarei o Que Deus, o Senhor, Disser',
+          text: t(`Senhor, no Salmo 85:8 o salmista decide: "Escutarei o
+            que Deus, o Senhor, disser; porque falará de paz ao seu
+            povo." Em meio a tantas vozes ansiosas, escolho parar e
+            ouvir a tua voz que traz paz verdadeira. Silencia meu
+            ruído interior hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Ouvir a Deus exige uma decisão deliberada de
+            silenciar outras vozes ("escutarei") para discernir a sua
+            palavra de paz.`),
+          questions: [
+            'Quais vozes têm falado mais alto na sua mente do que a voz de Deus?',
+            'O que você precisa desligar ou pausar hoje para conseguir escutar o Senhor?',
+            'Que palavra de paz você espera ouvir de Deus nesta semana?',
+          ],
+        },
+      },
     },
   },
   {
@@ -253,6 +479,29 @@ const week2: DevotionalEntry[] = [
         'Que "tempo de Deus" você precisa confiar hoje, mesmo sem entender completamente o motivo da espera?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Aguardamos Novos Céus e Nova Terra',
+          text: t(`Senhor, em 2 Pedro 3:13 declaramos nossa esperança:
+            "Nós, porém, segundo a sua promessa, aguardamos novos céus
+            e uma nova terra, em que habita a justiça." Não espero
+            apenas um ajuste cosmético deste mundo, mas a renovação
+            completa onde a justiça mora em casa. Que essa esperança
+            guie minhas escolhas hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A promessa de "novos céus e nova terra, em que
+            habita a justiça" dá direção ética ao presente: vivemos
+            agora segundo os valores do mundo que há de vir.`),
+          questions: [
+            'Como a certeza de uma nova criação transforma seu modo de lidar com as dores do mundo atual?',
+            'De que maneira você pode praticar hoje a justiça que habitará os novos céus e nova terra?',
+            'O que renova sua esperança quando o mundo parece cansado e injusto?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -273,6 +522,27 @@ const week2: DevotionalEntry[] = [
         'O que significaria abordar hoje sua fé com essa mesma urgência direta?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Eu Envio o Meu Mensageiro Diante de Ti',
+          text: t(`Senhor, Marcos 1:2 cita a promessa antiga: "Eis que
+            eu envio o meu mensageiro diante de ti, o qual preparará o
+            teu caminho." Antes de agir, tu sempre preparas o terreno
+            com fidelidade. Agradeço pelas pessoas que enviaste à minha
+            frente para abrir caminho até ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Ninguém chega à fé sozinho; Deus envia
+            mensageiros humanos para preparar o caminho do coração.`),
+          questions: [
+            'Quem foram os "mensageiros" que Deus usou para preparar seu caminho até Cristo?',
+            'Você tem agradecido a Deus por essas pessoas ou mesmo expressado gratidão a elas?',
+            'Para quem você pode ser um mensageiro que prepara o caminho hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -292,6 +562,28 @@ const week2: DevotionalEntry[] = [
         'O que a simplicidade radical de João ensina sobre onde reside autoridade genuína?',
         'Que "conforto" você poderia dispensar para viver mais alinhado com seu propósito real?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Batismo de Arrependimento para Remissão',
+          text: t(`Senhor, João pregava no deserto "o batismo de
+            arrependimento para remissão de pecados" (Marcos 1:4). O
+            arrependimento não é um peso sem saída, mas o caminho para
+            o perdão e a limpeza. Lava hoje meu coração de tudo o que
+            me afasta de ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Em Marcos 1:4, arrependimento e remissão de pecados
+            caminham juntos: Deus não expõe nossa culpa para humilhar,
+            mas para perdoar.`),
+          questions: [
+            'Há algum pecado que você tem evitado confessar por medo ou vergonha?',
+            'Como a promessa de "remissão" te encoraja a ser totalmente honesto com Deus hoje?',
+            'Que alívio você experimenta quando entrega suas falhas ao perdão de Deus?',
+          ],
+        },
+      },
     },
   },
   {
@@ -314,11 +606,33 @@ const week2: DevotionalEntry[] = [
         'Como você quer entrar na terceira semana do Advento, à luz dessa reflexão?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Vem Após Mim Aquele Que É Mais Poderoso',
+          text: t(`Senhor Jesus, João anuncia em Marcos 1:7: "Após mim
+            vem aquele que é mais poderoso do que eu." Ao encerrar a
+            segunda semana do Advento, reconheço que toda preparação
+            humana é pequena diante do teu poder salvador. Vem reinar
+            com teu Espírito na minha vida. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A força do Advento não está na nossa capacidade de
+            nos preparar, mas no poder daquele que vem ao nosso
+            encontro.`),
+          questions: [
+            'Onde você tem confiado mais no seu próprio esforço do que no poder de Cristo?',
+            'O que muda quando você entra na terceira semana sabendo que Cristo é mais poderoso que suas fraquezas?',
+            'Como você quer acolher a presença do Espírito Santo nos próximos dias?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Advento 3 — Isaías 61:1-4, 8-11 · Salmo 126 · 1 Tessalonicenses 5:16-24 · João 1:6-8, 19-28
-const week3: DevotionalEntry[] = [
+const week3: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Ungiu-me para Pregar Boas-Novas aos Mansos',
@@ -337,6 +651,27 @@ const week3: DevotionalEntry[] = [
         'Onde você reconhece, honestamente, precisar dessa restauração hoje?',
         'Como isso muda sua forma de anunciar boas notícias a outros que estão quebrantados?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Proclamar o Ano Aceitável do Senhor',
+          text: t(`Senhor, em Isaías 61:2 o ungido vem "a apregoar o
+            ano aceitável do Senhor". Não é apenas um alívio pontual,
+            mas um tempo inteiro de favor e libertação inaugurado por
+            ti. Recebo hoje esse tempo de graça com alegria. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O "ano aceitável" remete ao Jubileu — perdão de
+            dívidas, libertação de cativos e recomeço para os que
+            haviam perdido tudo.`),
+          questions: [
+            'Que dívida emocional ou espiritual você sente que Deus já perdoou, mas você ainda carrega?',
+            'Como você pode estender um gesto de "Jubileu" — perdão ou alívio — a alguém hoje?',
+            'O que torna este Domingo Gaudete um tempo de graça real para você?',
+          ],
+        },
+      },
     },
   },
   {
@@ -358,6 +693,28 @@ const week3: DevotionalEntry[] = [
         'O que significaria celebrar essa esperança hoje, mesmo antes de ver a transformação completa?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Regozijo-me Muito no Senhor',
+          text: t(`Senhor, Isaías 61:10 canta: "Regozijar-me-ei muito no
+            Senhor, a minha alma se alegrará no meu Deus; porque me
+            vestiu de vestes de salvação." Minha alegria não depende
+            do meu desempenho, mas das vestes que tu mesmo colocaste
+            em mim. Visto hoje a alegria da tua salvação. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A alegria em Isaías 61:10 nasce de ser vestido por
+            Deus com "vestes de salvação" e "manto de justiça" — um
+            presente recebido, não conquistado.`),
+          questions: [
+            'Sua alegria espiritual tem dependido mais do seu humor ou da salvação que Deus já te deu?',
+            'O que significa vestir hoje o "manto de justiça" de Cristo?',
+            'Como você pode compartilhar essa alegria serena com alguém abatido?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -377,6 +734,27 @@ const week3: DevotionalEntry[] = [
         'O que impede você de esperar esse tipo de restauração completa, em vez de conformar-se com o mínimo?',
         'Como cultivar expectativa genuína, sem cair em fantasia irrealista?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Os Que Semeiam em Lágrimas',
+          text: t(`Senhor, o Salmo 126:5 garante: "Os que semeiam em
+            lágrimas segarão com alegria." Nem toda semente lançada
+            com dor se perde no chão; tu guardas cada esforço fiel.
+            Dá-me perseverança para continuar semeando o bem mesmo nos
+            dias difíceis. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O salmo honra o custo da semeadura ("em lágrimas")
+            e promete uma colheita desproporcional de alegria.`),
+          questions: [
+            'Onde você tem semeado com lágrimas — orando, servindo ou perdoando sem ver resultado imediato?',
+            'Como a promessa da colheita renova sua disposição para não desistir?',
+            'Que pequena semente de bem você pode plantar hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -398,6 +776,27 @@ const week3: DevotionalEntry[] = [
         'Como esses três hábitos, praticados juntos, se reforçam mutuamente?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Extingais o Espírito',
+          text: t(`Senhor, em 1 Tessalonicenses 5:19 Paulo exorta: "Não
+            extingais o Espírito." Às vezes abafamos tua voz por
+            pressa, cinismo ou medo de sair do controle. Mantém acesa
+            a chama do teu Espírito em mim hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O Espírito atua como fogo que aquece e ilumina;
+            podemos sufocar sua ação quando fechamos o coração à sua
+            direção.`),
+          questions: [
+            'O que costuma "apagar" sua sensibilidade ao Espírito Santo na rotina?',
+            'Há alguma convicção ou impulso bom que você tem adiado?',
+            'Como você pode dar mais espaço ao Espírito hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -417,6 +816,27 @@ const week3: DevotionalEntry[] = [
         'Como a clareza de João sobre sua própria identidade e limites desafia sua própria tentação de "parecer mais importante"?',
         'O que significa definir-se, como João, apenas em função de apontar para Cristo?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Veio Para Testemunho da Luz',
+          text: t(`Senhor, João 1:7 diz que João Batista "veio para
+            testemunho, para que testificasse da luz, para que todos
+            cressem por ele". Não sou a luz, mas posso refletir a
+            tua luz com fidelidade onde estou. Usa minha vida hoje
+            como testemunho simples de quem tu és. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A missão da testemunha é ser transparente: quanto
+            menos chama atenção para si, mais claramente a Luz é vista.`),
+          questions: [
+            'Onde você tem tentado brilhar por conta própria em vez de apenas refletir a Luz?',
+            'Quem precisa ver um testemunho simples e verdadeiro de Cristo através de você hoje?',
+            'Como a clareza de propósito traz paz ao seu coração?',
+          ],
+        },
+      },
     },
   },
   {
@@ -438,6 +858,27 @@ const week3: DevotionalEntry[] = [
         'Que prática ajudaria você a estar mais atento a essa presença despercebida?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Eu Sou a Voz do Que Clama no Deserto',
+          text: t(`Senhor, em João 1:23 João se define sem vaidade: "Eu
+            sou a voz do que clama no deserto: Endireitai o caminho do
+            Senhor." Mesmo quando ninguém ouve ou entende, vale a pena
+            ser fiel à missão que me deste. Dá-me perseverança na minha
+            vocação. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Ser "voz no deserto" significa falar a verdade de
+            Deus mesmo sem aplauso imediato.`),
+          questions: [
+            'Você tem medido o valor do que faz pelo aplauso das pessoas ou pela fidelidade a Deus?',
+            'Em que "deserto" Deus te colocou hoje para ser uma voz de esperança?',
+            'Como você pode honrar sua vocação com humildade hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -458,11 +899,32 @@ const week3: DevotionalEntry[] = [
         'Como você quer entrar na quarta e última semana do Advento, à luz dessa reflexão?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Fiel É o Que Vos Chama',
+          text: t(`Senhor, encerramos esta semana com a garantia de 1
+            Tessalonicenses 5:24: "Fiel é o que vos chama, o qual
+            também o fará." Não entro na última semana do Advento
+            confiando na minha força, mas na tua fidelidade que
+            completa o que começou. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Paulo fecha a carta lembrando que a santificação é
+            obra do Deus fiel, não apenas esforço humano isolado.`),
+          questions: [
+            'Que peso de perfeccionismo você pode entregar a Deus ao entrar na quarta semana do Advento?',
+            'Como a fidelidade de Deus te dá descanso hoje?',
+            'Com que atitude você quer viver os últimos dias de espera até o Natal?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Advento 4 — 2 Samuel 7:1-11, 16 · Salmo 89:1-4, 19-26 · Romanos 16:25-27 · Lucas 1:26-38
-const week4: DevotionalEntry[] = [
+const week4: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Edificar-me-ás Tu uma Casa?',
@@ -483,6 +945,28 @@ const week4: DevotionalEntry[] = [
         'Como discernir entre boa intenção genuína e a vontade específica de Deus?',
         'O que significaria estar aberto a esse tipo de redirecionamento em seus próprios planos?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Eu Andei Contigo Por Onde Quer Que Foste',
+          text: t(`Senhor, em 2 Samuel 7:9 lembras a Davi: "Eu estive
+            contigo por onde quer que andaste." Antes de qualquer casa
+            de pedra que eu tente construir para ti, tu já caminhaste
+            comigo em cada etapa da minha estrada. Agradeço pela tua
+            companhia fiel. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Deus lembra a Davi que nunca precisou de um templo
+            fixo para estar presente: ele acompanhou seu servo em
+            tendas e desertos.`),
+          questions: [
+            'Em que momentos da sua história você percebe agora que Deus esteve com você o tempo todo?',
+            'Como essa memória de fidelidade acalma sua pressa de realizar grandes feitos para Deus?',
+            'Por qual etapa da sua caminhada você quer agradecer hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -506,6 +990,27 @@ const week4: DevotionalEntry[] = [
         'O que significaria confiar nesse padrão diante de uma decepção presente?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'O Teu Reino Será Firme Para Sempre',
+          text: t(`Senhor, a promessa a Davi em 2 Samuel 7:16 — "o teu
+            reino será firme para sempre diante de ti" — encontra seu
+            cumprimento definitivo em Jesus, o Filho de Davi. Todos os
+            reinos humanos passam, mas o teu permanece. Ancora meu
+            coração nesse Reino eterno hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A dinastia de Davi aponta para Cristo, cujo Reino
+            não conhece declínio nem fim.`),
+          questions: [
+            'Que segurança ou projeto humano tem parecido instável ultimamente?',
+            'Como pertencer ao Reino eterno de Cristo relativiza suas preocupações de hoje?',
+            'De que maneira você pode honrar a Cristo como Rei nesta semana?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -526,6 +1031,28 @@ const week4: DevotionalEntry[] = [
         'Que benignidade específica de Deus você quer se comprometer a lembrar "para sempre"?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Ele Me Chamará: Tu És Meu Pai',
+          text: t(`Senhor, no Salmo 89:26 o ungido clama: "Ele me
+            chamará: Tu és meu Pai, meu Deus, e a rocha da minha
+            salvação." No coração do Natal está essa intimidade de
+            filho com o Pai. Ensina-me a descansar hoje nesse vínculo
+            seguro contigo. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O Salmo 89 une a grandeza da aliança real com a
+            ternura filial: "Tu és meu Pai, meu Deus, e a rocha da
+            minha salvação".`),
+          questions: [
+            'Você tem se relacionado com Deus mais como um patrão exigente ou como um Pai que é rocha de salvação?',
+            'O que muda no seu dia quando você se aproxima de Deus como filho amado?',
+            'Como você pode expressar confiança filial hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -545,6 +1072,28 @@ const week4: DevotionalEntry[] = [
         'Você ainda consegue sentir assombro genuíno diante dessa revelação, ou ela se tornou familiar demais?',
         'O que ajudaria você a recuperar esse assombro nesta véspera do Natal?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Ao Único Deus Sábio Seja Glória',
+          text: t(`Senhor, em Romanos 16:27 Paulo encerra com doxologia:
+            "Ao único Deus sábio seja dada glória por Jesus Cristo para
+            todo o sempre." Quando não entendo todos os detalhes do teu
+            plano, ainda posso confiar na tua sabedoria perfeita.
+            Recebe hoje a minha adoração. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A doxologia final de Romanos celebra o "único Deus
+            sábio" — aquele que conduz a história com sabedoria acima
+            da nossa compreensão.`),
+          questions: [
+            'Em que situação atual você precisa confiar na sabedoria de Deus mesmo sem entender tudo?',
+            'Como a adoração ("seja dada glória") muda o clima do seu coração?',
+            'Por que você quer glorificar a Deus hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -567,6 +1116,28 @@ const week4: DevotionalEntry[] = [
         'Como a resposta gentil do anjo a Maria muda sua confiança em trazer perguntas honestas a Deus?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Salve, Agraciada; o Senhor É Contigo',
+          text: t(`Senhor, o anjo saúda Maria em Lucas 1:28: "Salve,
+            agraciada; o Senhor é contigo." Antes de qualquer tarefa
+            extraordinária, vem a declaração da tua graça e da tua
+            companhia. Ajuda-me a ouvir hoje que sou amado e
+            acompanhado por ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Agraciada" significa literalmente "alguém que
+            recebeu favor gratuito" — Maria é escolhida pela graça, não
+            por mérito prévio.`),
+          questions: [
+            'Você costuma sentir que precisa merecer a presença de Deus antes de servi-lo?',
+            'Como lembrar que "o Senhor é contigo" diminui o medo diante dos desafios?',
+            'Que área da sua vida precisa receber hoje essa certeza de graça?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -588,6 +1159,29 @@ const week4: DevotionalEntry[] = [
         'Que impossibilidade você enfrenta hoje que precisa dessa mesma confiança?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Descerá Sobre Ti o Espírito Santo',
+          text: t(`Senhor, em Lucas 1:35 o anjo explica a Maria:
+            "Descerá sobre ti o Espírito Santo, e a virtude do
+            Altíssimo te cobrirá com a sua sombra." O que tu chamas a
+            gerar na minha vida não depende da minha capacidade, mas da
+            sombra do teu Espírito. Cobre-me com tua graça hoje.
+            Amém.`),
+        },
+        meditation: {
+          prompt: t(`A mesma nuvem de glória que cobria o tabernáculo
+            cobre Maria: Deus mesmo realiza o milagre através de vasos
+            humanos disponíveis.`),
+          questions: [
+            'Onde você tem tentado produzir frutos espirituais apenas com esforço próprio?',
+            'O que significa depender da "virtude do Altíssimo" no seu cotidiano?',
+            'Como você pode abrir espaço para o Espírito agir em você nesta véspera de Natal?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -608,10 +1202,31 @@ const week4: DevotionalEntry[] = [
         'Como você quer entrar no Natal, carregando o que refletiu neste Advento?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Cumpra-se em Mim Segundo a Tua Palavra',
+          text: t(`Senhor, no último dia do Advento, faço minhas as
+            palavras de Maria em Lucas 1:38: "cumpra-se em mim segundo
+            a tua palavra". Mesmo sem controlar todo o futuro, confio
+            que a tua palavra é boa e digna de confiança. Recebo com
+            alegria o teu Filho que chega. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Cumpra-se" em Maria não é resignação passiva, mas
+            adesão alegre ao plano salvador de Deus que entra no mundo.`),
+          questions: [
+            'O que precisa ser entregue a Deus com um "cumpra-se" sincero antes do Natal?',
+            'Como a confiança na bondade da palavra de Deus muda sua disposição para o novo ano que se aproxima?',
+            'Com que oração de gratidão você recebe Cristo hoje?',
+          ],
+        },
+      },
+    },
   },
 ];
 
-const adventB: Record<number, DevotionalEntry[]> = {
+const adventB: Record<number, DevotionalSlot[]> = {
   1: week1,
   2: week2,
   3: week3,

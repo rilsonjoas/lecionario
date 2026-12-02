@@ -4,6 +4,8 @@ import { createRoot } from 'test-renderer';
 import { ArtCard } from '@/components/ArtCard';
 import { QuoteCard } from '@/components/QuoteCard';
 import { useDailyQuote } from '@/lib/use-daily-quote';
+import { limparCacheDeArtworks } from '@/lib/artwork-fetcher';
+import { limparCacheDeCitacoes } from '@/lib/quote-fetcher';
 
 /**
  * R5 (hetzner-infra/ROADMAP-CLUSTER.md): "API fora, o card some" no mobile.
@@ -94,6 +96,10 @@ const resposta = (corpo: unknown, ok = true) =>
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  // R2 guarda o último valor bom POR DATA; aqui o contrato testado é o de
+  // "sem valor para o dia", então cada caso começa sem cache.
+  limparCacheDeArtworks();
+  limparCacheDeCitacoes();
 });
 
 describe.each([

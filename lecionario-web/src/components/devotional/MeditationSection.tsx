@@ -81,7 +81,7 @@ export function MeditationSection({ meditation }: MeditationSectionProps) {
               substitui a aspas decorativa: é a técnica de manuscrito de
               verdade, não uma simulação */}
           <div className="relative">
-            <p className="capitular text-base md:text-lg lg:text-xl leading-relaxed text-foreground/90 font-body text-justify px-2">
+            <p className="capitular text-base md:text-lg lg:text-xl leading-relaxed md:leading-relaxed lg:leading-relaxed text-foreground/90 font-body text-justify px-2 max-w-prose mx-auto">
               {meditation.prompt}
             </p>
           </div>
@@ -105,7 +105,7 @@ export function MeditationSection({ meditation }: MeditationSectionProps) {
                     <span className="flex-shrink-0 w-8 h-8 bg-vinho/5 text-secondary rounded-full flex items-center justify-center text-xs font-display italic border border-accent/10 group-hover/q:scale-110 transition-transform">
                       {index + 1}
                     </span>
-                    <p className="text-base md:text-lg text-foreground/80 font-body leading-relaxed pt-1">
+                    <p className="text-base md:text-lg text-foreground/80 font-body leading-relaxed md:leading-relaxed pt-1 max-w-prose">
                       {question}
                     </p>
                   </div>

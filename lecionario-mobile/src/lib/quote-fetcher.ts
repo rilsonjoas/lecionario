@@ -12,6 +12,27 @@ import { fetchComLimite } from './fetch-com-limite';
 
 const API_BASE = 'https://api-scriptorium.narniano.com/api/v1';
 
+// R2: guarda o último valor bom POR DATA, só para uma oscilação curta da API
+// não esconder um card que a pessoa já tinha visto. Não é conteúdo substituto:
+// a chave é o dia pedido, então uma falha em 2026-10-13 nunca devolve a
+// citação de 2026-10-12. Sem valor para aquela data, o card some inteiro
+// (política do cluster, coberta por `api-fora.test.tsx`).
+const CACHE_MAX = 16;
+const cacheDeCitacoes = new Map<string, DailyQuote>();
+
+function guardarCitacao(chave: string, quote: DailyQuote): void {
+  if (!cacheDeCitacoes.has(chave) && cacheDeCitacoes.size >= CACHE_MAX) {
+    const maisAntiga = cacheDeCitacoes.keys().next().value;
+    if (maisAntiga) cacheDeCitacoes.delete(maisAntiga);
+  }
+  cacheDeCitacoes.set(chave, quote);
+}
+
+/** Só para testes: o cache é de módulo e vaza entre casos. */
+export function limparCacheDeCitacoes(): void {
+  cacheDeCitacoes.clear();
+}
+
 export interface DailyQuote {
   id: string;
   /** Dia de referência em America/Sao_Paulo (YYYY-MM-DD). */
@@ -49,18 +70,31 @@ export async function fetchDailyQuote(
   date?: Date | string,
   signal?: AbortSignal,
 ): Promise<DailyQuote | null> {
+  // Com data (navegação por dias), a citação segue o dia escolhido, como a
+  // pintura. Sem data é "hoje", resolvido pela API. Antes o app nunca passava a
+  // data e a mesma frase de hoje ficava na tela ao trocar de dia.
+  const dia = diaParaApi(date);
+  const chave = dia ?? diaParaApi(new Date())!;
+
   try {
-    // Com data (navegação por dias), a citação segue o dia escolhido, como a
-    // pintura. Sem data é "hoje", resolvido pela API. Antes o app nunca passava a
-    // data e a mesma frase de hoje ficava na tela ao trocar de dia.
-    const dia = diaParaApi(date);
     const res = await fetchComLimite(`${API_BASE}/quotes/daily${dia ? `?date=${dia}` : ''}`, {
       signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      // 404 é resposta válida (não há citação para o dia); só oscilação
+      // (5xx/rede) reaproveita o último valor bom.
+      if (res.status === 404) return null;
+      return cacheDeCitacoes.get(chave) ?? null;
+    }
+
     const data = (await res.json()) as DailyQuoteApi;
-    return { ...data, quote: data.text };
+    const quote = { ...data, quote: data.text };
+    guardarCitacao(chave, quote);
+    // A API resolve "hoje" no fuso de São Paulo; se o fuso local estiver em
+    // outro dia, guarda também sob a data que ela devolveu.
+    if (quote.date && quote.date !== chave) guardarCitacao(quote.date, quote);
+    return quote;
   } catch {
-    return null;
+    return cacheDeCitacoes.get(chave) ?? null;
   }
 }

@@ -208,6 +208,12 @@ function HomeContent() {
     <>
       <DateSync onDateChange={setCurrentDate} />
       <div className="min-h-screen bg-background transition-all duration-700">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring"
+        >
+          Pular para o conteúdo
+        </a>
         <Header
           liturgicalDay={devotional.liturgicalInfo}
           season={devotional.liturgicalInfo.season}
@@ -261,7 +267,7 @@ function HomeContent() {
           </div>
         </div>
 
-        <main className="container mx-auto px-3 md:px-4 py-8 md:py-12 max-w-6xl">
+        <main id="conteudo" className="container mx-auto px-3 md:px-4 py-8 md:py-12 max-w-6xl">
           <div className="space-y-10 md:space-y-14">
             {/* Welcome Section */}
             <section className="text-center space-y-4 md:space-y-6 animate-fade-in px-3 md:px-4">
@@ -271,7 +277,7 @@ function HomeContent() {
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-display text-secondary tracking-tight">
                 A Liturgia como Tradição
               </h2>
-              <p className="text-foreground/70 max-w-3xl mx-auto text-base md:text-xl leading-relaxed italic font-body">
+              <p className="text-foreground/70 max-w-prose mx-auto text-base md:text-xl leading-relaxed md:leading-relaxed italic font-body">
                 Conecte-se com a herança cristã através das leituras diárias. Um convite à devoção e
                 ao silêncio através da Palavra.
               </p>

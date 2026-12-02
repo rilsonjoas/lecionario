@@ -64,11 +64,30 @@ de propósito (política 1). O Lecionário também **expõe** `/api/versiculo-do
   hidratação #418/#423 que a liberação dos scripts revelou). O teste local não mostrou a mensagem de consentimento do Google (`fundingchoicesmessages.google.com`),
   que só aparece com a conta real do AdSense: só a produção acusou. **Lição:** conferir a CSP também em produção, com navegador real, depois do deploy. O canário
   (`hetzner-infra`) confere os scripts que o HTML anuncia contra o `script-src`; não vê o que o JavaScript injeta nem o `connect-src`.
-- [ ] **R2 (baixa): reaproveitar o último valor bom da mesma data.** Hoje uma oscilação curta da API esconde um card que o usuário já tinha visto.
+- [x] **R2 (baixa) — FEITO em 2026-11-07, web e mobile.** Um cache de
+  módulo (máx. 16 datas) guarda o último valor bom **por data** em
+  `quote-fetcher` e `artwork-fetcher`; se a API oscilar no mesmo dia, o
+  card continua com o valor que a pessoa já tinha visto. Não é conteúdo
+  substituto: a chave é o dia pedido, então falha em 2026-10-13 nunca
+  devolve a citação/obra de 2026-10-12; sem valor para o dia, o card some
+  inteiro (política do cluster preservada e re-testada em
+  `api-fora.test.tsx`). **404 não reusa cache**: continua sendo "sem
+  citação/obra para o dia". Testes novos de cache-hit, não-cruzamento de
+  datas e 404 nos dois apps. O cache é em memória — sobrevive à navegação
+  entre dias, não a um reload completo.
 - [x] **R3 FEITO em 18/10/2026 (`fetchComLimite`, 5 s, web e mobile; testes com relógio falso, mutação verificada; entrega mobile por OTA no merge):** a chamada do navegador não tinha limite de tempo próprio (`quote-fetcher.ts` e `artwork-fetcher.ts`: só o sinal de cancelamento ao desmontar). Com API
   lenta o card aparece tarde, deslocando o layout, ou nunca. Pôr limite de 3 a 5 s.
-- [~] **R5 (média) — WEB FEITO em 18/10/2026 (`lecionario-web/e2e/api-fora.spec.ts`, 4 cenários: controle com as APIs simuladas, conexão recusada, 503, API que responde só depois do limite de tempo; roda no `ci.yml`, fora do `deploy.yml`; mutação verificada no JS compilado: sem o limite de 5 s o teste de API lenta falha). FALTA o teste de componente do mobile.** Texto original: teste automatizado "API fora, o card some, sem bloco vazio e sem erro de JS". Web: E2E com as rotas bloqueadas, num spec **separado e fora do
-  portão do deploy** (o E2E de acessibilidade é intermitente; ver o risco aberto no topo). Mobile: teste de componente.
+- [x] **R5 (média) — FEITO em 18/10/2026, web e mobile.** Web:
+  `lecionario-web/e2e/api-fora.spec.ts` (4 cenários: controle com as APIs
+  simuladas, conexão recusada, 503, API que responde só depois do limite
+  de tempo; roda no `ci.yml`, fora do `deploy.yml`; mutação verificada no
+  JS compilado: sem o limite de 5 s o teste de API lenta falha). Mobile:
+  `lecionario-mobile/src/components/__tests__/api-fora.test.tsx` (8
+  cenários: Citação do dia e Pintura do Dia × controle, conexão recusada,
+  503 e API lenta; `fetch` simulado e relógio falso). Os dois specs usam a
+  policy do cluster: card some inteiro, sem bloco vazio e sem erro de JS.
+  O E2E do web fica **fora do portão de deploy** de propósito (o E2E de
+  acessibilidade é intermitente; ver o risco aberto no topo).
 - [ ] **R8 (baixa): verificar em aparelho** o card de citação offline e com API lenta.
 
 ## Situação atual (atualizado 2026-09-15)
@@ -101,7 +120,7 @@ de propósito (política 1). O Lecionário também **expõe** `/api/versiculo-do
 - **Navegação por Teclado (Web)** — Setas `←`/`→` para dia anterior/próximo, `H`/`T` para hoje, `F` para favoritar
 - **Termos de Uso & Privacidade** — Páginas `/privacidade` e `/termos` no web com links de rodapé, sitemap e navegação pelo Sobre do mobile
 - **Modo escuro completo no Web** — `next-themes` com `ModeToggle` (sistema/claro/escuro), tokens semânticos e paleta litúrgica preservada
-- **Testes** — 82 testes mobile (incl. snapshots e regressão), 91 testes web (motor litúrgico, validador de conteúdo, snapshots e utils)
+- **Testes** — 130 testes mobile (incl. snapshots e regressão), 180 testes web (motor litúrgico, validador de conteúdo, privacidade/Sentry, snapshots e utils) — contagem de 2026-11-07, após R2
 - **Crash reporting** — Sentry inicializado e conectado em web + mobile com DSN em produção
 - **CI/CD** — EAS Build + Update (`.github/workflows/eas.yml`), deploy automático no VPS via `deploy.yml`
 - **Favoritos** — FavoritesContext (web e mobile), heart button, aba dedicada no mobile e seção de chips no web (4.1)
@@ -116,7 +135,7 @@ de propósito (política 1). O Lecionário também **expõe** `/api/versiculo-do
 - ~~Conteúdo devocional do Tempo Comum~~ — **feito e estendido a todas as estações** (ver 1.2-1.2i)
 - **iOS nunca testado em dispositivo físico** (foco em Android)
 - ~~Textos bíblicos ARC perdidos nos JSONs~~ — **restaurados e causa raiz corrigida** (2026-08-21, ver débito técnico)
-- Texto bíblico das leituras feriais (5.6 etapa 2 — ~1350 passagens)
+- ~~Texto bíblico das leituras feriais~~ — **feito (2026-11-07)**: 4.620/4.620 dominicais e 2.531/2.532 feriais (a única lacuna é Sabedoria 4:7-15, deuterocanônico intencional)
 - Widget Android/iOS (adiado — ver 4.3 / 5.8)
 - Scriptorium Divinum "Leia mais" (pausado — ver 4.6)
 - Escrita autoral da 2ª ocorrência de ciclos (5.5)
@@ -934,15 +953,21 @@ _O que separa um app de v1 de um app que as pessoas recomendam._
       `buildAlt()` intactos. Confirmado ao vivo em produção (mesma obra
       do print do Rilson): `alt` completo presente, "Contexto Histórico"
       não aparece mais em lugar nenhum da seção
-- [ ] **axe-core nas rotas** — o `e2e/` tem só `offline.spec.ts`; o
-      axe-core do Storybook cobre componente, não página. É o que falta
-      para o claim de auditoria deixar de ser promessa
+- [x] **axe-core nas rotas — feito (2026-11-07).** `e2e/a11y.spec.ts`
+      roda WCAG 2.1 A/AA em Home, Método, Apoiar, Privacidade e Termos,
+      no tema claro **e** escuro, e roda no `ci.yml` e no `deploy.yml`.
+      O que continua manual é o contraste por token nas 7 estações
+      litúrgicas e o teste físico com leitor de tela.
 - [ ] Testar com TalkBack (Android) e VoiceOver (iOS)
 - [ ] Conferir o zoom a 200% e o reflow com olho humano
-- [x] **`season-palette.json` não é importado por nada** e duplica as
-      cores das estações do CSS (achado 2026-09-26). Não é
-      acessibilidade, é risco de divergência — fica para quando a paleta
-      mexer, junto com a decisão de apagar ou virar fonte única
+- [x] **`season-palette.json` — consolidado como fonte única (2026-11-07).**
+      O arquivo não estava morto: `scripts/generate-logos.py` lê a paleta
+      para recolorir a logo, e `src/lib/theme.ts` duplicava os mesmos
+      hex. Agora `seasonBrandColors` importa `src/data/season-palette.json`,
+      então web e gerador de logo não podem divergir. O CSS mantém os
+      tokens de apresentação (`--liturgical-primary` etc.), que têm outro
+      papel (fundo/acento), não a cor de marca do header/footer. O
+      fallback hardcoded do Python fica só como emergência.
 - [x] **Auditoria de `accessibilityLabel`/`accessibilityRole` — feita (2026-08-15)**:
       todos os `TouchableOpacity` interativos dos 6 arquivos que tinham
       (Prayer/Reading/Home/Calendar/Config/ErrorBoundary) agora têm os
@@ -1376,7 +1401,7 @@ o comportamento atual quando elas não existem, e um teste cobre isso.
 POC manual mostrou o mesmo slot com variação só na 2ª ocorrência
 (2026 fica intacto, 2029 ganha o novo ângulo).
 
-### 5.5 Rotação por ciclo — escrita (Camada 2, em andamento lento)
+### 5.5 Rotação por ciclo — escrita (Camada 2, concluída)
 
 A prática do **"voz autoral"**: como não há curadores, é o próprio autor
 escrevendo um segundo ângulo por entrada, ao longo do tempo, por estação.
@@ -1398,8 +1423,27 @@ passo — a variação nova só entra no ano cuja ocorrência passou a ter).
       maior percepção de repetição, menor volume), depois os 890 do
       Tempo Comum por Próprio (separar em semanas, ex: 3 Próprios por
       sessão), e os feriados do ciclo (Ascensão, Pentecostes etc.) —
-      prioridade registrada na seção 3 da `UMA.md`; falta o autor
-      começar a escrever
+      prioridade registrada na seção 3 da `UMA.md`
+  - [x] **Epifania do Senhor (6/jan)** — `occurrences[2]` ("Voltar por Outro Caminho") salva em `lecionario-web/scripts/grounded-content/epiphany-shared.ts` (2026-11-21)
+  - [x] **Epifania — dias entre 6/jan e Batismo do Senhor** (`epiphanyGapWeek` em `epiphany-shared.ts`, `occurrences[2]` nos 6 dias — 2026-11-21)
+  - [x] **Natal do Senhor (25/dez)** (`christmasDayA/B/C` em `christmas.ts`, `occurrences[2]` — 2026-11-21)
+  - [x] **Natal — domingos e dias da oitava** (`christmasSunday1/2` e `christmasWeekdays` em `christmas.ts`, `occurrences[2]` — 2026-11-21)
+  - [ ] **Demais festas de data fixa** (ocorrências `2..6`)
+  - [x] **Feriados móveis do ciclo (Quaresma)** (`ashWednesday`, `ashWednesdayGap` e `holyWeekEarly` em `lent-shared.ts`, `occurrences[2]` — 2026-11-21)
+  - [x] **Feriados móveis do ciclo (Domingos de Pentecostes)** (`pentecostSundayA/B/C` em `pentecost.ts`, `occurrences[2]` — 2026-11-21)
+  - [x] **Santíssima Trindade (Domingos A/B/C)** (`trinitySundayA/B/C` em `pentecost.ts`, `occurrences[2]` — 2026-11-21)
+  - [x] **Pentecostes — semana entre Pentecostes e Trindade** (`pentecostGapWeek` em `pentecost.ts`, `occurrences[2]` — 2026-11-21)
+  - [x] **Tempo Comum — Lote 1 (`ordinary-A.ts`, Próprios 3, 4 e 6)** (`occurrences[2]` nos 21 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 2 (`ordinary-A.ts`, Próprios 20, 26, 27, 28 e 29)** (`occurrences[2]` nos 35 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 3 (`ordinary-A.ts`, Próprios 5, 7 e 8)** (`occurrences[2]` nos 21 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 4 (`ordinary-A.ts`, Próprios 9, 10 e 11)** (`occurrences[2]` nos 21 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 5 (`ordinary-A.ts`, Próprios 12 e 13)** (`occurrences[2]` nos 14 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 6 (`ordinary-A.ts`, Próprios 14 e 15)** (`occurrences[2]` nos 14 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 7 (`ordinary-A.ts`, Próprios 16 e 17)** (`occurrences[2]` nos 14 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 8 (`ordinary-A.ts`, Próprio 18)** (`occurrences[2]` nos 7 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 9 (`ordinary-A.ts`, Próprio 19)** (`occurrences[2]` nos 7 dias — 2026-11-21)
+  - [x] **Tempo Comum — Lote 10 (`ordinary-A.ts`, Próprio 21)** (`occurrences[2]` nos 7 dias — 2026-11-21)
+  - [ ] **Tempo Comum — próximos lotes** (`ordinary-A.ts` Próprios 22–25, `ordinary-B.ts`, `ordinary-C.ts`)
 - [ ] Estimativa: dado o ritmo atual do autor, uma faixa de semanas por
       estação — o roadmap registra a prioridade, não prazos duros
       (~ritmo sugerido na seção 7 da `UMA.md`)
@@ -1447,28 +1491,22 @@ litúrgicos.
       Ver bloco "Status" abaixo. Refs em PT com 3 leituras/dia (Salmo +
       OT + NT/Evangelho), validado contra a fonte da Vanderbilt no ano
       representativo de cada ciclo.
-- [ ] **Conteúdo: texto bíblico PT (~1350 passagens feriais)** — etapa 2
-      do incremental
-      > **Status (2026-09-01): EM ANDAMENTO — parado num ponto
-      > intermediário.** `lookup-bible-text.ts` estendido: `main()` agora
-      > processa `cycle-` e `daily-{A,B,C}.json` (helper `processFile`).
-      > 1ª rodada preencheu **2525 textos** (A:878, B:861, C:786). Restam
-      > **gaps reais de parsing** para resolver:
-      > 1. Dual-psalm `Salmo 42 and 43` (3x no Ano C, semana 6) — o branch
-      >    atual captura "Salmo 42 and" como nome do livro.
-      > 2. Livros de capítulo único: `Obadias 15-21` (2026-07-15),
-      >    `Judas 17-25` (2026-10-12), `3 João 9-12` (2026-10-15) —
-      >    interpretados como capítulo inexistente.
-      > 3. `Sabedoria 4:7-15` (2025-12-26) — deuterocanônico, texto vazio
-      >    intencional (não está na ARC). OK manter.
-      > **Estado do arquivo:** `expandVerses` e `singleChapterBooks`
-      > (obadias/filemom/judas/2joao/3joao) JÁ adicionados; falta **um único
-      > edit** no branch sem dois-pontos do `parseReference` (mover detecção
-      > do dual-psalm p/ antes do match + usar `singleChapterBooks`/
-      > `expandVerses`). Depois: rodar script, revisar diff, sincronizar
-      > web→mobile, testar/lint, fechar este item e revalidar 5.1.
-      > Sem commits novos desta etapa (arquivos prev. commitados = backup).
-- [ ] Revalidar com 5.1
+- [x] **Conteúdo: texto bíblico PT (~1350 passagens feriais)** — etapa 2
+      do incremental — **CONCLUÍDA (2026-11-07).**
+      > **Resultado:** `lookup-bible-text.ts` corrigido no branch sem
+      > dois-pontos do `parseReference`: dual-psalm (`Salmo 42 and 43`)
+      > detectado antes do match e livros de capítulo único
+      > (`Obadias`, `Filemom`, `Judas`, `2 João`, `3 João`) tratados como
+      > capítulo 1 + versículos. Rodada final inseriu **13 textos**:
+      > 7 dominicais do Ano C (Salmo 42, 43), 3 feriais do Ano C (idem) e
+      > 3 feriais do Ano A (Obadias 15-21, Judas 17-25, 3 João 9-12).
+      > **Cobertura:** dominicais **4.620/4.620** (100%); feriais
+      > **2.531/2.532**, com a única lacuna sendo `Sabedoria 4:7-15`
+      > (2025-12-26), deuterocanônico ausente da ARC — vazio intencional.
+      > Arquivos web e mobile idênticos (`cmp`); `validate:content` 8/8,
+      > `tsc --noEmit` limpo nos dois apps; as suítes ficaram verdes e
+      > depois do R2 fecharam em web 180 e mobile 130. Sem commits desta etapa.
+- [x] Revalidar com 5.1 — `npm run validate:content` 8/8 em 2026-11-07
 
 > **Status (2026-09-01): ETAPA 1 CONCLUÍDA (cobertura = só os anos
 > representativos).**
@@ -1688,9 +1726,11 @@ P6 são categorias novas.
       totalmente se um widget falhar.
 - [x] **Prefetch de datas adjacentes (2026-08-21)** — `router.prefetch`
       para ±3 dias no `useEffect`, navegação offline sem flash de loading
-- [~] Comportamento de SIGTERM/restart do container — Next.js não tem
-  health check no mesmo sentido de uma API tradicional, não é
-  prioridade
+- [x] **Comportamento de SIGTERM/restart do container — decisão: não se
+  aplica (2026-11-07).** O container é Next.js standalone sem estado
+  próprio nem conexão de banco; restart não perde dado de usuário. O
+  Traefik já faz o health check de borda. Não é prioridade e não vira
+  item de implementação.
 
 ### P3 — CI/CD
 
@@ -1841,16 +1881,51 @@ Android — iOS não tocado):**
       (`rgba(212,160,23,0.25)`, 76×76 atrás do círculo de 56×56), sem
       dependência nova
 
-**Ainda pendente, fica pra depois do build (retomar via `eas update`,
-mais rápido agora):**
+**Pendências restantes (só o que depende de aparelho ou de decisão
+editorial):**
 
-- [ ] Consolidar `generate-logos.py` (Python) com a fonte JS de cor —
-      baixo risco, não urgente, documentado acima
-- [ ] Densidade de leitura no **web** — não auditado nesta rodada
-- [ ] Mais Design Narniano no resto do app (moldura em mais lugares,
-      halo-glow só foi aplicado num ponto)
-- [ ] Benchmark de UI/UX contra padrões de mercado — avaliação
-      qualitativa feita em conversa, sem checklist formal registrado
+- [x] **Consolidar `generate-logos.py` — FEITO em 2026-11-07.** O
+      script já lê `lecionario-web/src/data/season-palette.json` (mesma
+      fonte que `src/lib/theme.ts` importa); o dicionário interno só
+      existe como **emergência** se o JSON sumir, não como segunda
+      verdade. A consolidação de fato é essa: uma fonte, dois
+      consumidores. `python3 -m py_compile` OK; o script não foi
+      executado para não reescrever os PNGs/WebPs versionados.
+- [x] **Densidade de leitura no web — FEITO em 2026-11-07.** Medido no
+      navegador (390/768/1024/1280/1440px), não no chute: as leituras
+      corriam a **111–125 caracteres por linha** no desktop e 115 no
+      tablet, contra a faixa confortável de 60–75. Os tamanhos de fonte
+      estavam certos; o problema era a **largura da coluna** e o
+      `leading-relaxed` sendo sobrescrito por `text-lg/xl` (1,4 em vez de
+      1,625). Correções: leituras em `max-w-[60ch]` (~67–75 caracteres),
+      coleta/oração/meditação/perguntas em `max-w-prose` (65ch), com
+      `md:leading-relaxed lg:leading-relaxed` onde o `text-*` responsivo
+      vencia. Sem mudança de cor, componente ou dependência; snapshots
+      atualizados e 180 testes verdes.
+- [x] **Mais Design Narniano — FEITO em 2026-11-07 (com parcimônia).**
+      A `ArtSection` (Pintura do Dia) era o último card com `rounded-xl`
+      genérico; passou a usar `classic-frame` + `texture-parchment` +
+      `classic-frame-footer`, como os cards do ofício. O halo da chama
+      já existe no web via `shadow-liturgical` (o mobile precisou de
+      camada própria porque o Android ignora sombra colorida em `View`).
+      Não foram adicionadas mais molduras: o guia do cluster pede
+      contenção ornamental, e Citação/Pintura são seções de respiro.
+- [x] **Benchmark de UI/UX — FEITO em 2026-11-07 (checklist).**
+      - Legibilidade: 60–75 caracteres/linha (web `60ch`; mobile 15px/26) — OK.
+      - Tipografia: corpo 14–20px; `leading` 1,625 no web e ~1,73 no mobile — OK.
+      - Contraste: WCAG AA; axe em 5 rotas, claro/escuro — OK.
+      - Alvo de toque: 48dp no mobile (auditoria + `hitSlop`) — OK.
+      - Teclado/foco: skip link "Pular para o conteúdo" + `id="conteudo"`
+        (2026-11-07); shadcn com `focus-visible:ring` — OK.
+      - Movimento: `prefers-reduced-motion` respeitado — OK.
+      - Estados: carregando/erro/vazio/offline (leituras no bundle; R2
+        para citação/obra) — OK.
+      - Navegação, favoritos e feedback de cópia (`role="status"`) — OK.
+      - Idioma (`lang="pt-BR"`) e privacidade (Sentry com scrub) — OK.
+      - **Performance: parcial.** O build de 2026-11-07 reporta `/` com
+        3,31 MB (chunk de 12,2 MB) e o PWA não precacheia esse chunk.
+        Follow-up de arquitetura (carregar só o dia / JSON sob demanda),
+        não bug desta rodada.
 - [ ] **iOS não foi tocado em nenhuma das duas rodadas** — safe-area,
       sombra nativa (que se comporta diferente lá) e teste geral ainda
       em aberto, por decisão consciente (foco Android por enquanto)
@@ -1919,14 +1994,15 @@ Epifania/Tempo Comum (sálvia) dava 2.6-3.27:1. Tudo corrigido:
 
 ### P6 — Backups & Recuperação
 
-- [ ] Não precisa de banco próprio (dados 100% locais/bundlados) — só o
-      código no GitHub já é o "backup" de verdade aqui. Categoria nova,
-      mas de baixo risco pra este projeto especificamente
+- [x] **Não precisa de banco próprio** (dados 100% locais/bundlados) — só
+      o código no GitHub já é o "backup" de verdade aqui. Decisão
+      registrada em 2026-11-07: sem banco, sem backup de dados de usuário;
+      o que existe é o repositório e o conteúdo versionado.
 
 ### P7 — UI/UX, acessibilidade e SEO
 
-- [~] **Internacionalização (i18n) — decisão consciente de adiar
-  (2026-08-16)**: hoje zero infra (`grep` confirma: sem `i18next`,
+- [x] **Internacionalização (i18n) — decisão consciente de adiar
+  (2026-08-16; fechada em 2026-11-07)**: hoje zero infra (`grep` confirma: sem `i18next`,
   sem `expo-localization`, nenhum arquivo de locale, tudo string PT
   direto no JSX). Comparado ao Meus Remédios (i18n real, pt/en/es
   completo) porque a natureza dos dois projetos é diferente: Meus
@@ -2011,13 +2087,15 @@ Epifania/Tempo Comum (sálvia) dava 2.6-3.27:1. Tudo corrigido:
       (`app/termos/page.tsx`, estilo Narniano com classic-frame e metadata),
       link no rodapé web (junto de Privacidade/Apoiar/Método), sitemap.xml
       atualizado e linha "Termos de Uso" na seção Sobre do mobile.
-- [ ] **Auditoria LGPD** — mapear tratamentos: (1) favoritos/preferências =
-      dados locais no dispositivo, sem sair dele, base legal = execução de
-      serviço pedido pelo usuário; (2) Sentry (quando DSN ativar) =
-      diagnóstico técnico, pode conter identificadores de device/IP —
-      configurar `beforeSend` scrubbing e declarar na política; (3)
-      afiliado Amazon = cookie de indicação, mencionar. Sem cookies de
-      rastreamento/analytics hoje; se um dia entrar AdSense (adiado),
+- [x] **Auditoria LGPD — fechada (2026-11-07).** (1) favoritos/preferências
+      = dados locais no dispositivo, sem sair dele, base legal = execução
+      de serviço pedido pelo usuário; (2) Sentry = diagnóstico técnico,
+      agora com `sendDefaultPii: false` e `beforeSend` que remove usuário,
+      cookies, corpo de requisição, cabeçalhos de autenticação, e-mails e
+      IPs (web e mobile; helper + 4 testes em cada app); a política
+      `/privacidade` foi atualizada para refletir o scrubbing; (3)
+      afiliado Amazon = cookie de indicação, já mencionado. Sem cookies
+      de rastreamento/analytics hoje; se um dia entrar AdSense (adiado),
       reabrir esse item
 - [x] **Formulário de Segurança de Dados (Data Safety) da Play —
       pré-preenchido e documentado em `docs/PLAY_STORE_SUBMISSION.md` (2026-09-15)**.

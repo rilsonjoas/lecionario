@@ -39,7 +39,7 @@ export function LewisQuoteSection({ date }: { date?: Date | string }) {
       <p className="text-[11px] md:text-xs uppercase tracking-[0.3em] md:tracking-[0.4em] font-bold text-accent-texto mb-8">
         {quote.author.toUpperCase()}
       </p>
-      <blockquote className="text-lg md:text-xl lg:text-2xl font-display italic text-secondary max-w-4xl mx-auto leading-relaxed px-4">
+      <blockquote className="text-lg md:text-xl lg:text-2xl font-display italic text-secondary max-w-prose mx-auto leading-relaxed md:leading-relaxed lg:leading-relaxed px-4">
         &ldquo;{quote.text}&rdquo;
       </blockquote>
       {/* rel="sponsored": boa prática p/ links de afiliado (Google) */}

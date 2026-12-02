@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { useDailyQuote } from '../use-daily-quote';
+import { limparCacheDeCitacoes } from '@/lib/quote-fetcher';
 
 const quoteDe = (dia: string, texto: string) => ({
   id: dia,
@@ -17,6 +18,7 @@ const quoteDe = (dia: string, texto: string) => ({
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  limparCacheDeCitacoes();
 });
 
 describe('useDailyQuote', () => {

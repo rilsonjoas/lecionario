@@ -22,12 +22,16 @@ export interface DevotionalEntry {
   meditation: MeditationResource;
 }
 
+export interface DevotionalSlot extends DevotionalEntry {
+  occurrences?: Record<number, DevotionalEntry>;
+}
+
 function t(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
 // Advento 1 — Jeremias 33:14-16 · Salmo 25:1-10 · 1 Tessalonicenses 3:9-13 · Lucas 21:25-36
-const week1: DevotionalEntry[] = [
+const week1: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Cumprirei a Boa Palavra',
@@ -46,6 +50,28 @@ const week1: DevotionalEntry[] = [
         'Como manter confiança numa promessa quando as circunstâncias parecem apontar na direção oposta?',
         'O que significaria renovar essa esperança especificamente neste início do Advento?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Farei Brotar a Davi um Renovo de Justiça',
+          text: t(`Senhor, em Jeremias 33:15 prometes: "Naqueles dias e
+            naquele tempo farei brotar a Davi um renovo de justiça, e
+            ele fará juízo e justiça na terra." Mesmo quando tudo
+            parece estéril ao redor, tua fidelidade faz brotar vida e
+            justiça. Planta essa esperança no meu coração hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Fazer brotar" indica vida nova que emerge de uma
+            raiz aparentemente seca — a iniciativa é inteiramente de
+            Deus.`),
+          questions: [
+            'Onde você precisa ver um "renovo" de Deus brotando na sua vida ou família?',
+            'Como você pode cooperar com a justiça de Deus nas pequenas decisões de hoje?',
+            'O que fortalece sua esperança quando os frutos ainda não estão visíveis?',
+          ],
+        },
+      },
     },
   },
   {
@@ -67,6 +93,28 @@ const week1: DevotionalEntry[] = [
         'Que área da sua vida você ainda tenta justificar por esforço próprio, em vez de receber como dom?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Judá Será Salvo e Jerusalém Habitará Segura',
+          text: t(`Senhor, Jeremias 33:16 anuncia que "naqueles dias Judá
+            será salvo e Jerusalém habitará segura". A segurança que
+            prometes não vem de muros altos ou defesas humanas, mas da
+            tua presença que guarda o teu povo. Dá-me descanso nessa
+            segurança hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A paz de Jerusalém no texto profético é fruto direto
+            da salvação operada por Deus, não de acordos políticos
+            frágeis.`),
+          questions: [
+            'Em que "muros" humanos você tem buscado segurança ultimamente?',
+            'Como seria habitar hoje em segurança interior diante das incertezas?',
+            'Por quem você quer orar hoje pedindo a paz que vem de Deus?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -87,6 +135,29 @@ const week1: DevotionalEntry[] = [
         'Como cultivar humildade genuína de aprendizado, mesmo depois de anos de fé?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Te Lembres dos Pecados da Minha Mocidade',
+          text: t(`Senhor, no Salmo 25:7 o salmista ora com franqueza:
+            "Não te lembres dos pecados da minha mocidade, nem das
+            minhas transgressões; mas segundo a tua misericórdia
+            lembra-te de mim." Não peço que ignores quem fui, mas que
+            me olhes através da tua bondade. Renova minha consciência
+            hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O contraste do salmo é tocante: "não te lembres dos
+            pecados... lembra-te de mim segundo a tua misericórdia" — a
+            graça reescreve a memória.`),
+          questions: [
+            'Que erro do passado ainda volta para acusar você na oração?',
+            'Como muda seu dia saber que Deus se lembra de você segundo a misericórdia dele?',
+            'Você precisa estender esse mesmo perdão a si mesmo ou a alguém hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -105,6 +176,28 @@ const week1: DevotionalEntry[] = [
         'Como distinguir entre fé genuína ainda incompleta e fé insuficiente?',
         'O que ajudaria a suprir essa lacuna específica nesta estação do Advento?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Crescei e Abundai em Amor Uns Para com os Outros',
+          text: t(`Senhor, em 1 Tessalonicenses 3:12 Paulo pede que "o
+            Senhor vos faça crescer e abundar em amor uns para com os
+            outros". O preparo para a tua vinda não é apenas interior;
+            ele transborda em amor concreto pelas pessoas ao meu redor.
+            Alarga hoje a minha capacidade de amar. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Para Paulo, o crescimento espiritual genuíno se
+            mede pelo transbordamento do amor fraterno, inclusive para
+            com "todos".`),
+          questions: [
+            'Quem tem sido mais difícil de amar na sua convivência desta semana?',
+            'Que gesto prático de bondade pode expressar esse amor abundante hoje?',
+            'Como o amor recebido de Deus te capacita a amar sem esperar retorno?',
+          ],
+        },
+      },
     },
   },
   {
@@ -126,6 +219,29 @@ const week1: DevotionalEntry[] = [
         'O que significaria confiar na soberania de Deus precisamente onde o mundo parece mais instável?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Se Carreguem os Vossos Corações',
+          text: t(`Senhor Jesus, em Lucas 21:34 nos alertas: "Olhai por
+            vós, não aconteça que os vossos corações se carreguem de
+            glutonaria, de embriaguez e dos cuidados da vida." O
+            maior risco não é apenas o pecado escandaloso, mas a
+            sobrecarga das preocupações diárias que anestesia a alma.
+            Alivia hoje meu coração. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Jesus coloca "os cuidados da vida" ao lado dos
+            excessos — ambos podem entorpecer o coração e impedir de
+            perceber a chegada do Reino.`),
+          questions: [
+            'Quais "cuidados da vida" têm pesado mais sobre o seu coração ultimamente?',
+            'O que você pode simplificar hoje para não viver sobrecarregado?',
+            'Como entregar essas preocupações a Deus antes que elas roubem sua paz?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -145,6 +261,27 @@ const week1: DevotionalEntry[] = [
         'O que possibilita essa inversão — ver na crise um sinal de redenção próxima, não apenas de perigo?',
         'Que "cabeça abaixada" você precisa levantar hoje, confiando nessa promessa?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Passará o Céu e a Terra, Mas Não as Minhas Palavras',
+          text: t(`Senhor Jesus, em Lucas 21:33 afirmas com autoridade:
+            "Passará o céu e a terra, mas as minhas palavras não
+            passarão." Quando tudo parece provisório, tua palavra é a
+            rocha que não se move. Firma meus passos na tua verdade
+            hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Em meio às mudanças da história, a palavra de
+            Jesus permanece como ponto fixo e confiável.`),
+          questions: [
+            'Que mudança recente tem deixado você com sensação de instabilidade?',
+            'Qual palavra de Jesus você pode guardar hoje como âncora firme?',
+            'Como sua rotina mudaria se você desse à Palavra o primeiro lugar do dia?',
+          ],
+        },
+      },
     },
   },
   {
@@ -166,11 +303,33 @@ const week1: DevotionalEntry[] = [
         'Como você quer entrar na segunda semana do Advento, à luz dessa instrução?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Para Que Sejais Havidos por Dignos de Estar em Pé',
+          text: t(`Senhor Jesus, em Lucas 21:36 pedimos força "para
+            estar em pé diante do Filho do homem". Não é por mérito
+            próprio que ficamos de pé, mas sustentados pela tua graça
+            que nos mantém firmes. Sustenta-me ao entrar na segunda
+            semana do Advento. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Estar em pé diante do Filho do homem" é a postura
+            de quem foi perdoado, fortalecido e mantido firme pela
+            oração constante.`),
+          questions: [
+            'Onde você tem se sentido cansado ou prestes a ceder nesta semana?',
+            'Como a graça de Cristo te coloca de pé novamente hoje?',
+            'Com que disposição de oração você quer entrar na segunda semana do Advento?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Advento 2 — Malaquias 3:1-4 · Lucas 1:68-79 · Filipenses 1:3-11 · Lucas 3:1-6
-const week2: DevotionalEntry[] = [
+const week2: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Quem Suportará o Dia da Sua Vinda?',
@@ -190,6 +349,28 @@ const week2: DevotionalEntry[] = [
         'O que em você precisa ser refinado "como ouro e como prata" antes de estar pronto para recebê-lo plenamente?',
         'Como equilibrar expectativa alegre com seriedade genuína sobre transformação necessária?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Assentar-se-á Como Fundidor e Purificador',
+          text: t(`Senhor, em Malaquias 3:3 não lanças o ouro no fogo
+            para destruí-lo, mas te assentas "como fundidor e
+            purificador de prata". O fundidor permanece atento ao
+            cadinho até ver o próprio rosto refletido no metal.
+            Permanece comigo no meu processo de refinamento hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A imagem do fundidor que se assenta junto ao fogo
+            mostra cuidado e controle: Deus nunca abandona quem está
+            sendo purificado.`),
+          questions: [
+            'Em que provação atual você precisa lembrar que Deus está sentado ao lado, controlando o fogo?',
+            'O que ele deseja purificar — e o que deseja preservar — na sua vida?',
+            'Como a certeza da presença do Purificador muda sua atitude diante das dificuldades?',
+          ],
+        },
+      },
     },
   },
   {
@@ -212,6 +393,28 @@ const week2: DevotionalEntry[] = [
         'Como manter humildade genuína mesmo em posições de responsabilidade espiritual?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'A Oferta Será Agradável ao Senhor',
+          text: t(`Senhor, Malaquias 3:4 promete o resultado da
+            purificação: "então a oferta de Judá e de Jerusalém será
+            agradável ao Senhor". Tu não purificas para rejeitar, mas
+            para restaurar nossa adoração e nossa entrega. Torna hoje
+            a minha vida uma oferta sincera e agradável a ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O objetivo final do fogo de Malaquias é
+            comunhão restaurada: uma oferta sincera que agrada o
+            coração de Deus.`),
+          questions: [
+            'O que torna uma oração ou serviço verdadeiramente sincero diante de Deus?',
+            'Há algo na sua oferta de vida hoje que parece mais rotina do que entrega?',
+            'Como você pode oferecer seu dia hoje com sinceridade renovada?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -231,6 +434,29 @@ const week2: DevotionalEntry[] = [
         'Como Zacarias modela gratidão por um filho especial sem perder de vista quem realmente age através dele?',
         'Que "trevas" ao seu redor você poderia ajudar a iluminar, sabendo que a luz real vem de Deus?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'O Sol Nascente das Alturas Nos Visitou',
+          text: t(`Senhor, no cântico de Zacarias em Lucas 1:78
+            celebramos que "pela entranhável misericórdia de nosso
+            Deus, com que o oriente do alto nos visitou". Não fomos
+            nós que encontramos a saída da noite; a tua misericórdia
+            rompeu como aurora sobre nós. Ilumina hoje os meus passos
+            na tua paz. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"O oriente do alto" (a aurora vinda do céu)
+            descreve a encarnação como amanhecer gratuito nascido da
+            "entranhável misericórdia" de Deus.`),
+          questions: [
+            'Onde você precisa que a aurora da misericórdia de Deus rompa hoje?',
+            'Como a imagem do "sol nascente" renova sua esperança em meio a dias nublados?',
+            'De que maneira você pode caminhar hoje "no caminho da paz"?',
+          ],
+        },
+      },
     },
   },
   {
@@ -252,6 +478,27 @@ const week2: DevotionalEntry[] = [
         'Como essa confiança — que Deus completará o que começou — muda sua ansiedade sobre seu próprio progresso espiritual?',
         'Que "boa obra" você reconhece que Deus começou em você, ainda incompleta?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Que o Vosso Amor Aumente Mais e Mais',
+          text: t(`Senhor, em Filipenses 1:9 Paulo ora para que "o vosso
+            amor aumente mais e mais em conhecimento e em todo o
+            discernimento". O amor cristão não é impulso cego, mas
+            carinho sábio que sabe discernir o que é excelente. Dá-me
+            hoje esse amor lúcido e generoso. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Paulo une amor, conhecimento e discernimento: amar
+            bem exige sabedoria para escolher "as coisas excelentes".`),
+          questions: [
+            'Em que relação você precisa pedir a Deus mais discernimento para amar de forma sábia?',
+            'O que significa aprovar "as coisas excelentes" nas escolhas desta semana?',
+            'Como você pode crescer hoje tanto em ternura quanto em lucidez?',
+          ],
+        },
+      },
     },
   },
   {
@@ -275,6 +522,28 @@ const week2: DevotionalEntry[] = [
         'Como essa ancoragem histórica do evangelho fortalece sua confiança na sua realidade?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Pregando o Batismo de Arrependimento',
+          text: t(`Senhor, em Lucas 3:3 João percorreu toda a região
+            "pregando o batismo de arrependimento para remissão dos
+            pecados". Enquanto os poderosos ocupavam palácios, tua
+            palavra transformadora ecoava no deserto. Abre meus ouvidos
+            para o teu chamado ao arrependimento hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A palavra de Deus não começou nos palácios de
+            Roma ou Jerusalém, mas no deserto, chamando corações à
+            conversão.`),
+          questions: [
+            'Você tem buscado a voz de Deus nos lugares barulhentos ou no silêncio onde ele costuma falar?',
+            'Que mudança de atitude Deus está te chamando a fazer nesta semana?',
+            'Como o perdão prometido torna o arrependimento um caminho de liberdade?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -293,6 +562,28 @@ const week2: DevotionalEntry[] = [
         'Como continuar esse trabalho de nivelamento interior nesta segunda semana?',
         'O que mudaria se você tratasse esse nivelamento como processo contínuo, não tarefa única?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Os Caminhos Tortuosos Se Endireitarão',
+          text: t(`Senhor, na profecia citada em Lucas 3:5, "os caminhos
+            tortuosos se endireitarão, e os caminhos escabrosos se
+            aplanarão". Onde minha vida está cheia de atalhos,
+            desculpas e asperezas, traz a tua retidão e a tua paz.
+            Prepara em mim uma estrada limpa para ti. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Endireitar caminhos tortuosos e aplanar lugares
+            ásperos fala de integridade e mansidão no trato com Deus e
+            com o próximo.`),
+          questions: [
+            'Que "aspereza" no seu jeito de falar ou reagir precisa ser aplanada pela graça?',
+            'Há algum caminho tortuoso — falta de transparência ou meias-verdades — que precisa ser endireitado?',
+            'Como você pode facilitar o encontro de alguém com a paz de Cristo hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -315,11 +606,32 @@ const week2: DevotionalEntry[] = [
         'Como você quer entrar na terceira semana do Advento, à luz dessa reflexão?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Para Que Sejais Sinceros e Sem Escândalo',
+          text: t(`Senhor, em Filipenses 1:10 pedimos graça "para que
+            sejais sinceros e sem escândalo algum até ao dia de
+            Cristo". Ao fechar a segunda semana do Advento, não peço
+            aparência de perfeição, mas sinceridade diante de ti e
+            integridade diante dos outros. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Sinceros" em grego evoca algo puro, testado à luz
+            do sol — sem rachaduras escondidas com cera.`),
+          questions: [
+            'Onde você sente tentação de manter aparências em vez de viver com sinceridade?',
+            'Como a graça de Cristo te liberta para ser autêntico ao entrar na terceira semana?',
+            'Que passo de integridade você quer dar nos próximos dias?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Advento 3 — Sofonias 3:14-20 · Isaías 12:2-6 · Filipenses 4:4-7 · Lucas 3:7-18
-const week3: DevotionalEntry[] = [
+const week3: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Canta Alegremente, Ó Filha de Sião',
@@ -337,6 +649,28 @@ const week3: DevotionalEntry[] = [
         'O que significa que Deus está "no meio de ti" — como isso muda sua experiência do cotidiano?',
         'Como cultivar alegria genuína, não performática, nesta estação?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Temas, Ó Sião; Não Se Enfraqueçam as Tuas Mãos',
+          text: t(`Senhor, em Sofonias 3:16 a palavra para o povo
+            cansado é direta: "Não temas, ó Sião, não se enfraqueçam
+            as tuas mãos." Quando o desânimo tenta paralisar meus
+            braços, tua presença no meio de mim devolve vigor. Fortalece
+            hoje as minhas mãos para o bem. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A mesma presença de Deus que gera canto também
+            expulsa o medo e sustenta o trabalho cotidiano ("não se
+            enfraqueçam as tuas mãos").`),
+          questions: [
+            'O que tem feito suas mãos se enfraquecerem ou perderem o ânimo ultimamente?',
+            'Como lembrar que o Senhor está "no meio de ti" muda sua disposição para agir hoje?',
+            'Quem precisa ouvir uma palavra de encorajamento sua neste Domingo Gaudete?',
+          ],
+        },
+      },
     },
   },
   {
@@ -357,6 +691,28 @@ const week3: DevotionalEntry[] = [
         'Como essa certeza — de ser fonte de alegria para Deus, não apenas objeto de dever — muda sua autoimagem?',
         'O que significaria viver hoje a partir dessa certeza de ser amado com deleite, não apenas com obrigação?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Calar-se-á Pelo Seu Amor',
+          text: t(`Senhor, Sofonias 3:17 diz que o Senhor "calar-se-á
+            pelo seu amor" — descansando em silêncio satisfeito sobre
+            quem ele ama. Diante de tantas vozes internas que me
+            acusam, aquieta minha alma no teu amor sereno e
+            incondicional. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Calar-se pelo seu amor" evoca o silêncio tranquilo
+            de quem contempla algo amado, sem cobranças nem
+            repreensões.`),
+          questions: [
+            'Quais vozes internas de cobrança precisam ser silenciadas pelo amor de Deus hoje?',
+            'Você consegue permanecer em silêncio diante de Deus apenas se sabendo amado?',
+            'Como essa paz transforma seu modo de tratar a si mesmo hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -379,6 +735,27 @@ const week3: DevotionalEntry[] = [
         'Que necessidade básica você poderia celebrar hoje, em vez de apenas atender?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Eis Que Deus É a Minha Salvação',
+          text: t(`Senhor, em Isaías 12:2 declaramos sem medo: "Eis que
+            Deus é a minha salvação; nele confiarei, e não temerei."
+            A salvação não é apenas um evento distante, mas a tua
+            presença que me sustenta e me dá coragem hoje. Confio em
+            ti e descanso. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Isaías 12:2 liga diretamente confiança em Deus e
+            ausência de medo: "nele confiarei, e não temerei".`),
+          questions: [
+            'Que medo atual perde espaço quando você declara que Deus é a sua salvação?',
+            'O que significa confiar em Deus de forma prática nesta semana?',
+            'Por qual livramento recente você quer dar graças hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -399,6 +776,28 @@ const week3: DevotionalEntry[] = [
         'Que ansiedade concreta você precisa trazer a Deus hoje, com detalhes específicos, não generalidades?',
         'Como a promessa de "paz que excede todo entendimento" muda sua expectativa sobre o resultado dessa oração?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Seja a Vossa Equidade Notória a Todos',
+          text: t(`Senhor, em Filipenses 4:5 Paulo pede: "Seja a vossa
+            equidade notória a todos os homens. Perto está o Senhor."
+            A proximidade da tua vinda deve produzir em mim gentileza,
+            equilíbrio e trato justo com todos. Livra-me da pressa
+            impaciente nesta semana. Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Equidade" (brandura, razoabilidade) é a marca de
+            quem sabe que o Senhor está perto e não precisa brigar por
+            tudo.`),
+          questions: [
+            'Em que situação recente você reagiu com dureza em vez de brandura?',
+            'Como lembrar que "perto está o Senhor" acalma sua necessidade de ter a última palavra?',
+            'Com quem você pode praticar gentileza notória hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -422,6 +821,27 @@ const week3: DevotionalEntry[] = [
         'Como a especificidade das instruções de João desafia respostas espirituais vagas demais?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Contentai-vos com o Vosso Soldo',
+          text: t(`Senhor, aos soldados João disse em Lucas 3:14: "A
+            ninguém trateis mal, nem defraudeis alguém, e contentai-vos
+            com o vosso soldo." A fé verdadeira transforma o jeito como
+            lido com poder, trabalho e dinheiro. Dá-me contentamento e
+            honestidade no meu ofício hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`João não manda os soldados abandonarem a profissão,
+            mas viverem com justiça e contentamento dentro dela.`),
+          questions: [
+            'Onde a insatisfação ou comparação tem roubado seu contentamento no trabalho?',
+            'Como você pode exercer sua função hoje sem usar força ou pressão injusta sobre ninguém?',
+            'Que sinal de integridade profissional Deus pede de você esta semana?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -441,6 +861,27 @@ const week3: DevotionalEntry[] = [
         'Por que às vezes é mais fácil imaginar generosidade extrema e sacrificial do que praticar generosidade simples e acessível?',
         'Que pessoa específica poderia se beneficiar da sua "segunda túnica" nesta semana?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Não Peçais Mais do Que Vos Está Ordenado',
+          text: t(`Senhor, aos cobradores de impostos João ordenou em
+            Lucas 3:13: "Não peçais mais do que vos está ordenado."
+            Na vida financeira e nas relações, a justiça começa por
+            não tirar vantagem de ninguém. Guarda meu coração de toda
+            ganância disfarçada. Amém.`),
+        },
+        meditation: {
+          prompt: t(`A honestidade cotidiana — não cobrar além do
+            justo — é fruto concreto de arrependimento diante de Deus.`),
+          questions: [
+            'Em que pequenas escolhas financeiras ou comerciais a honestidade é testada no seu dia a dia?',
+            'Você tem sido justo com o tempo e os recursos dos outros?',
+            'Como a generosidade e a justiça caminham juntas na sua rotina?',
+          ],
+        },
+      },
     },
   },
   {
@@ -463,11 +904,33 @@ const week3: DevotionalEntry[] = [
         'Como você quer entrar na última semana do Advento, à luz dessa reflexão?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Regozijai-vos Sempre no Senhor',
+          text: t(`Senhor, ao fechar a terceira semana do Advento,
+            lembro a palavra de Filipenses 4:4: "Regozijai-vos sempre
+            no Senhor; outra vez digo, regozijai-vos." A alegria cristã
+            é uma escolha enraizada em quem tu és. Levo essa alegria
+            firme para a última semana de espera. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Paulo repete "regozijai-vos" porque sabe que
+            precisamos ser lembrados de que nossa alegria está "no
+            Senhor", não nas circunstâncias.`),
+          questions: [
+            'O que tem ameaçado sua alegria nesta reta final de preparação para o Natal?',
+            'Como você pode se alegrar "no Senhor" hoje, independentemente do cansaço?',
+            'Com que disposição você quer entrar na quarta semana do Advento?',
+          ],
+        },
+      },
+    },
   },
 ];
 
 // Advento 4 — Miquéias 5:2-5a · Salmo 80:1-7 · Hebreus 10:5-10 · Lucas 1:39-55
-const week4: DevotionalEntry[] = [
+const week4: DevotionalSlot[] = [
   {
     prayer: {
       title: 'Tu, Belém Efrata, Posto Que Pequena',
@@ -487,6 +950,27 @@ const week4: DevotionalEntry[] = [
         'Como a escolha de Belém desafia expectativas humanas sobre onde procurar grandeza?',
         'Que "pequenez" em você mesmo Deus poderia estar usando, apesar de parecer insuficiente?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'As Suas Origens São Desde os Tempos Antigos',
+          text: t(`Senhor, Miquéias 5:2 lembra que o menino de Belém tem
+            "origens desde os tempos antigos, desde os dias da
+            eternidade". A fragilidade da manjedoura carrega a
+            eternidade de Deus. Adoro-te hoje porque o Eterno escolheu
+            entrar no nosso tempo pequeno. Amém.`),
+        },
+        meditation: {
+          prompt: t(`Miquéias une dois extremos: uma aldeia minúscula
+            (Belém) e a eternidade ("desde os dias da eternidade").`),
+          questions: [
+            'Como te maravilha pensar que o Deus eterno escolheu nascer como bebê em Belém?',
+            'Onde você precisa lembrar que Deus já estava agindo "desde os tempos antigos" antes do seu problema atual?',
+            'Que espaço de silêncio e adoração você pode reservar hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -508,6 +992,27 @@ const week4: DevotionalEntry[] = [
         'Que área de conflito interno você precisa entregar a essa paz nesta última semana do Advento?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Apascentará na Força do Senhor',
+          text: t(`Senhor, Miquéias 5:4 promete que o Messias "se
+            levantará, e apascentará na força do Senhor". Não é um rei
+            que explora o rebanho, mas um pastor que o alimenta e
+            guarda com a própria força de Deus. Descanso hoje sob o
+            teu pastoreio fiel. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O governo do Messias é descrito como pastoreio:
+            cuidado, alimento e proteção até os confins da terra.`),
+          questions: [
+            'Em que área da sua vida você precisa ser apascentado e cuidado por Cristo hoje?',
+            'Como você pode refletir esse cuidado pastoral com alguém da sua casa nesta semana?',
+            'O que traz segurança ao saber que Cristo governa "na força do Senhor"?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -527,6 +1032,26 @@ const week4: DevotionalEntry[] = [
         'O que mudaria se você trouxesse essa mesma súplica com renovada urgência nestes últimos dias antes do Natal?',
         'Que "salvação" específica você mais precisa nesta reta final do Advento?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Desperta o Teu Poder e Vem Salvar-nos',
+          text: t(`Senhor, no Salmo 80:2 oramos com ousadia: "Desperta o
+            teu poder, e vem salvar-nos." Não escondo de ti a minha
+            impotência; peço que intervenhas com a tua força onde não
+            consigo avançar sozinho. Vem hoje em meu socorro. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O salmista não pede apenas conselhos; ele pede a
+            intervenção ativa do poder de Deus ("vem salvar-nos").`),
+          questions: [
+            'Onde você tem tentado resolver sozinho o que exige uma intervenção de Deus?',
+            'Qual é a diferença entre orar com resignação e orar pedindo que Deus desperte o seu poder?',
+            'Que situação específica você entrega ao socorro de Deus hoje?',
+          ],
+        },
+      },
     },
   },
   {
@@ -549,6 +1074,29 @@ const week4: DevotionalEntry[] = [
         'Como a encarnação, celebrada no Natal que se aproxima, dignifica a existência corporal humana?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Pela Qual Vontade Temos Sido Santificados',
+          text: t(`Senhor Jesus, Hebreus 10:10 declara que "nessa
+            vontade temos sido santificados pela oblação do corpo de
+            Jesus Cristo, feita uma vez para sempre". Minha
+            santificação não é um projeto interminável de autoajuda,
+            mas fruto da tua entrega definitiva. Recebo hoje essa paz.
+            Amém.`),
+        },
+        meditation: {
+          prompt: t(`"Feita uma vez para sempre" mostra a suficiência
+            completa da obra de Cristo: nada falta ser acrescentado por
+            nós para sermos aceitos.`),
+          questions: [
+            'Você ainda tenta conquistar aceitação diante de Deus ou descansa na entrega "uma vez para sempre" de Cristo?',
+            'Como essa certeza transforma sua gratidão nesta véspera de Natal?',
+            'De que peso de autocobrança religiosa você pode descansar hoje?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -570,6 +1118,28 @@ const week4: DevotionalEntry[] = [
         'Que reconhecimento espiritual você sente, mesmo sem conseguir articular completamente?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Donde Me Provém Isto, Que Venha Visitar-me?',
+          text: t(`Senhor, Isabel exclama em Lucas 1:43: "E donde me
+            provém isto a mim, que venha visitar-me a mãe do meu
+            Senhor?" Ela reconhece na visita de Maria uma graça
+            imerecida. Abre meus olhos para enxergar tuas visitas
+            discretas nos encontros comuns desta semana. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O encontro entre duas mulheres comuns numa vila da
+            Judeia torna-se o cenário da revelação do Senhor — Deus
+            visita através da comunhão.`),
+          questions: [
+            'Que encontro humano simples nesta semana pode ser uma visita de Deus para você?',
+            'Você tem recebido as pessoas com a humildade grata de Isabel?',
+            'A quem você pode levar encorajamento hoje, como Maria levou a Isabel?',
+          ],
+        },
+      },
+    },
   },
   {
     prayer: {
@@ -590,6 +1160,28 @@ const week4: DevotionalEntry[] = [
         'Como essa bênção específica — por crer antes de ver — desafia sua própria necessidade de confirmação visível antes de confiar?',
         'O que significaria viver esta última semana do Advento com esse tipo de fé antecipada?',
       ],
+    },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'A Minha Alma Engrandece ao Senhor',
+          text: t(`Senhor, em Lucas 1:46 Maria irrompe em louvor: "A
+            minha alma engrandece ao Senhor, e o meu espírito se alegra
+            em Deus meu Salvador." Antes mesmo do parto, ela já canta
+            a vitória da tua fidelidade. Coloca esse cântico de alegria
+            nos meus lábios hoje. Amém.`),
+        },
+        meditation: {
+          prompt: t(`O Magnificat nasce de uma fé que celebra a
+            fidelidade de Deus no presente, mesmo antes de todos os
+            desafios estarem resolvidos.`),
+          questions: [
+            'Por que você pode engrandecer ao Senhor hoje, mesmo com questões ainda em aberto?',
+            'O que significa chamar Deus de "meu Salvador" de forma pessoal?',
+            'Como o louvor muda o ambiente do seu coração nesta véspera de Natal?',
+          ],
+        },
+      },
     },
   },
   {
@@ -613,10 +1205,32 @@ const week4: DevotionalEntry[] = [
         'Como você quer entrar no Natal, carregando o que refletiu nestas quatro semanas de Advento?',
       ],
     },
+    occurrences: {
+      2: {
+        prayer: {
+          title: 'Encheu de Bens os Famintos',
+          text: t(`Senhor, no último dia do Advento, lembro a promessa do
+            cântico de Maria em Lucas 1:53: "Encheu de bens os
+            famintos, e despediu vazios os ricos." Venho a ti de mãos
+            vazias e coração faminto pela tua graça. Sacia-me com a
+            tua presença neste Natal que chega. Amém.`),
+        },
+        meditation: {
+          prompt: t(`No Reino que nasce em Belém, a fome sincera por
+            Deus é sempre saciada, enquanto a autossuficiência sai de
+            mãos vazias.`),
+          questions: [
+            'De que você tem mais fome espiritual ao encerrar este Advento?',
+            'Onde a autossuficiência tem impedido você de receber os bens de Deus?',
+            'Com que palavra de gratidão você recebe o Natal de Cristo?',
+          ],
+        },
+      },
+    },
   },
 ];
 
-const adventC: Record<number, DevotionalEntry[]> = {
+const adventC: Record<number, DevotionalSlot[]> = {
   1: week1,
   2: week2,
   3: week3,

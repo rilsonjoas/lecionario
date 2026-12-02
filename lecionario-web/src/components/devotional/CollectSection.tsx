@@ -55,8 +55,8 @@ export function CollectSection({ collect }: CollectSectionProps) {
           </CardHeader>
 
           <div className="space-y-8">
-            <div className="bg-card/30 rounded-none p-8 border-l-4 border-accent/20">
-              <p className="text-base md:text-lg lg:text-xl leading-relaxed font-scripture text-foreground/90 italic">
+            <div className="bg-card/30 rounded-none p-8 border-l-4 border-accent/20 max-w-prose mx-auto text-base md:text-lg lg:text-xl">
+              <p className="text-base md:text-lg lg:text-xl leading-relaxed md:leading-relaxed lg:leading-relaxed font-scripture text-foreground/90 italic">
                 {collect}
               </p>
 
@@ -64,7 +64,7 @@ export function CollectSection({ collect }: CollectSectionProps) {
                 {/* Sem opacidade: era /60 e dava 2.4:1 de contraste nesta linha de
                     10px. A hierarquia vem do itálico e do tracking, não de
                     transparenciar a cor. */}
-                <p className="text-right text-[11px] uppercase tracking-[0.3em] font-bold text-accent-texto italic">
+                <p className="text-right text-[11px] leading-6 uppercase tracking-[0.3em] font-bold text-accent-texto italic">
                   Por Jesus Cristo, nosso Senhor. Amém.
                 </p>
               </div>

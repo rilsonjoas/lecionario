@@ -49,7 +49,7 @@ export function PrayerSection({ prayer }: PrayerSectionProps) {
 
         <div className="space-y-8 md:space-y-12 pt-8 md:pt-12 relative z-10">
           <div className="max-w-4xl mx-auto">
-            <blockquote className="text-base md:text-lg lg:text-xl leading-relaxed font-scripture text-bege-areia italic text-center px-3 md:px-4 lg:px-16 drop-shadow-sm">
+            <blockquote className="text-base md:text-lg lg:text-xl leading-relaxed md:leading-relaxed lg:leading-relaxed font-scripture text-bege-areia italic text-center px-3 md:px-4 lg:px-16 drop-shadow-sm max-w-prose mx-auto">
               {prayer.text}
             </blockquote>
 

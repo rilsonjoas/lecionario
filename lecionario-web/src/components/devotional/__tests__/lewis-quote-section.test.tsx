@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { LewisQuoteSection } from '../LewisQuoteSection';
+import { limparCacheDeCitacoes } from '@/lib/quote-fetcher';
 
 const sample = {
   id: '11111111-1111-4111-8111-111111111111',
@@ -24,6 +25,7 @@ function stubFetch(ok: boolean, body?: unknown): void {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  limparCacheDeCitacoes();
 });
 
 describe('LewisQuoteSection', () => {
