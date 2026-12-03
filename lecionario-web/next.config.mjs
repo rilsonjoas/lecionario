@@ -58,6 +58,18 @@ const withPWA = withPWAInit({
       },
     },
     {
+      // Cache de devocionais diários - Stale While Revalidate (suporte offline PWA)
+      urlPattern: /\/api\/devocional/i,
+      handler: 'StaleWhileRevalidate',
+      options: {
+        cacheName: 'devocional-api-cache',
+        expiration: {
+          maxEntries: 90,
+          maxAgeSeconds: 7 * 24 * 60 * 60, // 7 dias
+        },
+      },
+    },
+    {
       // Cache de assets estáticos (JS/CSS) - Stale While Revalidate
       urlPattern: /\.(?:js|css)$/i,
       handler: 'StaleWhileRevalidate',
@@ -88,6 +100,10 @@ const nextConfig = {
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           { key: 'Content-Security-Policy', value: buildCsp() },
         ],
+      },
+      {
+        source: '/_next/static/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },

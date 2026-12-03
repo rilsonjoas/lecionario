@@ -21,7 +21,6 @@ import { ArtSection } from '@/components/devotional/ArtSection';
 import { GlossaryTerm } from '@/components/devotional/GlossaryTerm';
 import { DatePicker } from '@/components/layout/DatePicker';
 import { ModeToggle } from '@/components/layout/ModeToggle';
-import { getSampleDevotional } from '@/data/sample-devotional';
 import { applySeasonTheme, applySeasonBranding } from '@/lib/theme';
 import type { DailyDevotional } from '@/types';
 
@@ -61,19 +60,32 @@ function HomeContent() {
   const [error, setError] = useState<string | null>(null);
   const isToday = format(currentDate, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd');
   useEffect(() => {
-    // getSampleDevotional é síncrona (lê dados já bundlados, sem I/O) —
-    // não precisa de async/await; achado ao auditar o ROADMAP contra o
-    // código real (2026-08-19).
+    const controller = new AbortController();
+    const dateStr = format(currentDate, 'yyyy-MM-dd');
     setError(null);
-    setDevotional(null);
-    try {
-      const data = getSampleDevotional(currentDate);
-      setDevotional(data);
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Erro ao carregar devocional';
-      console.error('Erro ao carregar devocional:', err);
-      setError(message);
+
+    async function loadDevotional() {
+      try {
+        const res = await fetch(`/api/devocional?date=${dateStr}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          throw new Error(`Erro ao carregar devocional (${res.status})`);
+        }
+        const data = (await res.json()) as DailyDevotional;
+        if (!controller.signal.aborted) {
+          setDevotional(data);
+        }
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        const message = err instanceof Error ? err.message : 'Erro ao carregar devocional';
+        console.error('Erro ao carregar devocional:', err);
+        setError(message);
+      }
     }
+
+    loadDevotional();
+    return () => controller.abort();
   }, [currentDate]);
 
   useEffect(() => {

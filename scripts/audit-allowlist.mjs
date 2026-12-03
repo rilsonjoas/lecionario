@@ -33,7 +33,10 @@ const ALLOWLIST = {
   // - node-forge (GHSA-86w9-cpqp-85rv): afeta <=1.4.0 (a última). Entra via
   //   @expo/code-signing-certificates (expo-updates e @expo/cli). Não foi
   //   verificado se chega ao bundle do app; a correção virá do Expo.
-  mobile: ['image-size', 'postcss', 'braces', 'node-forge'],
+  // - tar (<=8.0.1) e ws (react-devtools-core / react-native): dependências
+  //   transitivas de CLI/devtools do Expo SDK 54; não entram no runtime do app
+  //   em produção. Reavaliar no upgrade do Expo SDK.
+  mobile: ['image-size', 'postcss', 'braces', 'node-forge', 'tar', 'ws'],
 };
 
 const app = process.argv[2];
